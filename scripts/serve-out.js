@@ -14,14 +14,33 @@ const types = {
   '.png': 'image/png',
 };
 
+const DISCOVERY_RE = /^\/(?:\.well-known\/|s\/[^/]+\/\.well-known\/|p\/[^/]+\/\.well-known\/|skills\.json$|resources\.json$|llms\.txt$)/;
+
+function resolveFile(urlPath) {
+  // Discovery files export verbatim under out/skills/ (from public/skills), while
+  // Next pages/assets sit at the out/ root under the /skills basePath. Discovery
+  // paths resolve full-prefixed only, so a stale root layout cannot mask them;
+  // other paths try full first, then basePath-stripped.
+  const stripped = urlPath.replace(/^\/skills(?=\/|$)/, '') || '/';
+  const candidates = DISCOVERY_RE.test(stripped) ? [urlPath] : [...new Set([urlPath, stripped])];
+  for (const candidate of candidates) {
+    const file = path.join(root, candidate);
+    if (!file.startsWith(root)) continue;
+    if (fs.existsSync(file) && fs.statSync(file).isFile()) return file;
+    if (!path.extname(file) && fs.existsSync(file + '.html')) return file + '.html';
+    if (fs.existsSync(file) && fs.statSync(file).isDirectory()) {
+      const index = path.join(file, 'index.html');
+      if (fs.existsSync(index)) return index;
+    }
+  }
+  return null;
+}
+
 http.createServer((req, res) => {
-  // strip the /skills basePath: out/ files sit at the root, URLs carry the prefix
-  const urlPath = decodeURIComponent(new URL(req.url, 'http://localhost').pathname).replace(/^\/skills(?=\/|$)/, '') || '/';
-  let file = path.join(root, urlPath);
-  if (!file.startsWith(root)) { res.writeHead(403).end(); return; }
-  if (!path.extname(file) && fs.existsSync(file + '.html')) file = file + '.html';
-  else if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
-  if (!fs.existsSync(file)) { res.writeHead(404).end('not found'); return; }
+  const urlPath = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+  if (!path.join(root, urlPath).startsWith(root)) { res.writeHead(403).end(); return; }
+  const file = resolveFile(urlPath);
+  if (!file) { res.writeHead(404).end('not found'); return; }
   res.writeHead(200, { 'content-type': types[path.extname(file)] || 'application/octet-stream' });
   fs.createReadStream(file).pipe(res);
 }).listen(port, () => console.log(`serving out/ on http://127.0.0.1:${port}`));

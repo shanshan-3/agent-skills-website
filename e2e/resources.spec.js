@@ -34,7 +34,7 @@ test('topic page cross-links matching resources', async ({ page }) => {
 });
 
 test('resources.json is served and skills outputs stay pure', async ({ request }) => {
-  const resourcesJson = await (await request.get('/resources.json')).json();
+  const resourcesJson = await (await request.get('/skills/resources.json')).json();
   expect(resourcesJson.resources.length).toBeGreaterThan(0);
   expect(resourcesJson.resources[0]).toHaveProperty('url');
   expect(resourcesJson.resources.map((r) => r.url)).toContain('https://jellykit.dev/');
@@ -45,10 +45,10 @@ test('resources.json is served and skills outputs stay pure', async ({ request }
     expect(resource.topics).toEqual(['Writing & Copy']);
   }
 
-  const skillsJson = await (await request.get('/skills.json')).json();
+  const skillsJson = await (await request.get('/skills/skills.json')).json();
   expect(skillsJson.resources).toBeUndefined();
 
-  const llms = await (await request.get('/llms.txt')).text();
+  const llms = await (await request.get('/skills/llms.txt')).text();
   expect(llms).toContain('## Resources');
   expect(llms).toContain('https://jellykit.dev/');
 });

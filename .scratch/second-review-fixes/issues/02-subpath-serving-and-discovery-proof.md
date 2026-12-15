@@ -6,7 +6,11 @@
 
 **Status:** ready-for-agent
 
-- [ ] From a clean build (output and generated trees deleted first), exactly one discovery layout exists and the preview server serves it at the prefixed paths
-- [ ] Playwright fetches through the preview server: root well-known index, one Pack index, one per-skill index, `skills.json`, `resources.json`, `llms.txt` — all under the deployment prefix
-- [ ] One artifact fetched through its prefixed path validates against the index digest
-- [ ] Full Node and Playwright suites stay green
+- [x] From a clean build (output and generated trees deleted first), exactly one discovery layout exists and the preview server serves it at the prefixed paths
+- [x] Playwright fetches through the preview server: root well-known index, one Pack index, one per-skill index, `skills.json`, `resources.json`, `llms.txt` — all under the deployment prefix
+- [x] One artifact fetched through its prefixed path validates against the index digest
+- [x] Full Node and Playwright suites stay green
+
+## Comments
+
+Note: Preview server (`scripts/serve-out.js`) resolves discovery paths full-prefixed only (`out/skills/…`, where discovery files export from `public/skills`) — no stripped fallback, so a stale root layout cannot mask them; Next pages/assets still fall back to the basePath-stripped path. Clean build verified: `out/.well-known` and `out/skills.json` absent, single prefixed layout present, unprefixed discovery URLs 404 in Playwright. Node 35/35, Playwright 23/23.
