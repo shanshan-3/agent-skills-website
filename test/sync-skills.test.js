@@ -23,6 +23,7 @@ function fixture() {
     'SKILL.md': skillMd('alpha', 'Alpha skill', 'license: MIT\n'),
     'scripts/run.js': 'console.log(1)\n',
     '.env': 'SECRET=1\n',
+    '.envrc': 'export SECRET=1\n',
     '.git/config': '[core]\n',
     'references/guide.md': '# Guide\n',
   });
@@ -90,7 +91,7 @@ test('sync strips .git and .env files and flags scripts/', async () => {
   assert.equal(bySlug.beta.hasScripts, false);
   assert.ok(bySlug.alpha.files.includes('scripts/run.js'));
   assert.ok(bySlug.alpha.files.includes('references/guide.md'));
-  assert.ok(!bySlug.alpha.files.some((f) => f.startsWith('.git/') || f === '.env'));
+  assert.ok(!bySlug.alpha.files.some((f) => f.startsWith('.git/') || f.startsWith('.env')));
 });
 
 test('sync never overwrites the Curation Manifest', async () => {
@@ -148,13 +149,13 @@ test('sync excludes binary and oversized files from fileContents but keeps them 
   assert.equal(alpha.fileContents['references/big.md'], undefined);
 });
 
-test('classifyTopics tags mobile and UI skills from slug and description', () => {
+test('classifyTopics classifies mobile and UI skills from slug and description', () => {
   const topics = classifyTopics({ slug: 'animate-expo', name: 'animate-expo', description: 'Build animations in React Native and Expo' });
   assert.ok(topics.includes('Mobile & Expo'));
   assert.ok(topics.includes('UI & Design'));
 });
 
-test('classifyTopics tags security skills and falls back to Engineering Workflow', () => {
+test('classifyTopics classifies security skills and falls back to Engineering Workflow', () => {
   assert.ok(classifyTopics({ slug: 'owasp-security', name: 'owasp-security', description: 'Security review' }).includes('Security & Audits'));
   assert.deepEqual(classifyTopics({ slug: 'beta', name: 'beta', description: 'Beta local skill' }), ['Engineering Workflow']);
 });

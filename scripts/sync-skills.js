@@ -54,7 +54,7 @@ function parseFrontmatter(text) {
 
 function listFiles(dir, base = dir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name === '.git' || entry.name === '.env' || entry.name.startsWith('.env.')) continue;
+    if (entry.name === '.git' || entry.name.startsWith('.env')) continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) listFiles(full, base, out);
     else if (entry.isFile()) out.push(path.relative(base, full).split(path.sep).join('/'));

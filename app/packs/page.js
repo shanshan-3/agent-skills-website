@@ -9,7 +9,7 @@ export default function PacksPage() {
     <>
       <h1 className="mb-2 text-2xl font-semibold tracking-tight">Packs</h1>
       <p className="mb-6 max-w-2xl text-sm text-zinc-600 dark:text-zinc-400">
-        Curated bundles of skills, installable in one command from this site&apos;s well-known endpoint.
+        Curated packs of skills, installable in one command from this site&apos;s well-known endpoint.
       </p>
       {packs.length === 0 ? (
         <p className="text-sm text-zinc-500">No packs defined yet.</p>

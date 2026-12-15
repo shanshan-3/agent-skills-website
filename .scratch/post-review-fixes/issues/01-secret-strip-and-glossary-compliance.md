@@ -6,8 +6,8 @@
 
 **Status:** ready-for-agent
 
-- [ ] Sync strips `.env`, `.env.*`, and `.envrc` files; verified against the current live catalog with zero such entries in file lists or contents
-- [ ] Node tests cover `.envrc` stripping alongside existing `.git`/`.env` cases
-- [ ] Packs and Resources page copy uses glossary terms (no "bundles", no "links" for Resources)
-- [ ] Test names use glossary terms (no "tags" for Topics)
-- [ ] Full test suite and build stay green
+- [x] Sync strips `.env`, `.env.*`, and `.envrc` files; verified against the current live catalog with zero such entries in file lists or contents
+- [x] Node tests cover `.envrc` stripping alongside existing `.git`/`.env` cases
+- [x] Packs and Resources page copy uses glossary terms (no "bundles", no "links" for Resources)
+- [x] Test names use glossary terms (no "tags" for Topics)
+- [x] Full test suite and build stay green
