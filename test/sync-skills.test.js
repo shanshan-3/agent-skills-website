@@ -116,19 +116,19 @@ test('parseFrontmatter handles unquoted colons in descriptions', () => {
   assert.equal(data.description, 'Use when: building things');
 });
 
-test('sync captures raw SKILL.md, frontmatter, body, and text file contents', async () => {
+test('sync captures SKILL.md in fileContents, plus frontmatter, body, and text file contents', async () => {
   const { catalog } = await run();
   const alpha = catalog.skills.find((s) => s.slug === 'alpha');
   assert.equal(alpha.frontmatter.license, 'MIT');
   assert.equal(alpha.frontmatter.name, 'alpha');
-  assert.ok(alpha.raw.startsWith('---\nname: alpha'));
+  assert.ok(alpha.fileContents['SKILL.md'].startsWith('---\nname: alpha'));
+  assert.equal(alpha.raw, undefined, 'raw is no longer duplicated in the catalog');
   assert.ok(alpha.body.includes('# alpha'));
   assert.equal(alpha.fileContents['references/guide.md'], '# Guide\n');
   assert.equal(alpha.fileContents['scripts/run.js'], 'console.log(1)\n');
-  assert.equal(alpha.fileContents['SKILL.md'], alpha.raw, 'SKILL.md is previewable from fileContents');
 });
 
-test('sync stores binary files base64-encoded and oversized text in full', async () => {
+test('sync stores binary files on disk under skill-files and oversized text in full', async () => {
   const f = fixture();
   const pngBytes = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x00, 0xff]);
   const pngPath = path.join(f.skillsRoot, 'alpha', 'assets', 'img.png');
@@ -141,15 +141,18 @@ test('sync stores binary files base64-encoded and oversized text in full', async
     lockfilePath: f.lockfilePath,
     curationPath: f.curationPath,
     outPath: path.join(f.root, 'catalog.json'),
+    skillFilesDir: path.join(f.root, 'data', 'skill-files'),
     fetchStars: async () => null,
   });
   const alpha = catalog.skills.find((s) => s.slug === 'alpha');
   assert.ok(alpha.files.includes('assets/img.png'));
   assert.ok(alpha.files.includes('references/big.md'));
   assert.equal(alpha.fileContents['assets/img.png'], undefined);
-  assert.ok(Buffer.from(alpha.fileBlobs['assets/img.png'], 'base64').equals(pngBytes), 'binary round-trips byte-for-byte');
+  assert.equal(alpha.fileBlobs, undefined, 'binaries no longer live in the catalog');
+  const stored = fs.readFileSync(path.join(f.root, 'data/skill-files/alpha/assets/img.png'));
+  assert.ok(stored.equals(pngBytes), 'binary round-trips byte-for-byte on disk');
   assert.equal(alpha.fileContents['references/big.md'].length, 300 * 1024);
-  assert.equal(Object.keys(alpha.fileContents).length + Object.keys(alpha.fileBlobs).length, alpha.files.length, 'every listed file has stored contents');
+  assert.equal(Object.keys(alpha.fileContents).length + 1, alpha.files.length, 'every listed file has text contents or a binary on disk');
 });
 
 test('classifyTopics classifies mobile and UI skills from slug and description', () => {

@@ -23,11 +23,11 @@ function fixture() {
     topics: [{ slug: 'engineering', title: 'Engineering', count: 3 }],
     skills: [
       skill({
+        files: ['SKILL.md', 'references/guide.md', 'scripts/run.js', 'assets/img.png'],
         fileContents: {
           'references/guide.md': '# Guide\n',
           'scripts/run.js': 'console.log(1)\n',
         },
-        fileBlobs: { 'assets/img.png': Buffer.from([0x89, 0x50, 0x00, 0xff]).toString('base64') },
       }),
       skill({ slug: 'beta', name: 'beta', description: 'Beta desc', sourceRepo: 'o/r', raw: '---\nname: beta\ndescription: Beta desc\n---\n# Beta\n', files: ['SKILL.md'], fileContents: {} }),
       skill({ slug: 'gamma', name: 'gamma', description: 'g'.repeat(2000), sourceRepo: null, files: ['SKILL.md'], fileContents: {} }),
@@ -43,6 +43,9 @@ function fixture() {
   const outDir = path.join(root, 'public');
   fs.writeFileSync(catalogPath, JSON.stringify(catalog));
   fs.writeFileSync(curationPath, JSON.stringify(curation));
+  const pngPath = path.join(root, 'skill-files', 'alpha', 'assets', 'img.png');
+  fs.mkdirSync(path.dirname(pngPath), { recursive: true });
+  fs.writeFileSync(pngPath, Buffer.from([0x89, 0x50, 0x00, 0xff]));
   return { root, catalogPath, curationPath, outDir };
 }
 
@@ -58,7 +61,7 @@ function tarNames(bytes) {
     names.push(prefix ? `${prefix}/${name}` : name);
     off += 512 + Math.ceil(size / 512) * 512;
   }
-  return { names, text: buf.toString('utf8') };
+  return { names, text: buf.toString('utf8'), buf };
 }
 
 test('root well-known index contains only Local Skills in v0.2.0 shape with valid digests', () => {
@@ -95,11 +98,12 @@ test('archive artifacts contain SKILL.md and bundled text files', () => {
   const f = fixture();
   generateDiscovery({ catalogPath: f.catalogPath, curationPath: f.curationPath, outDir: f.outDir });
   const artifact = fs.readFileSync(path.join(f.outDir, '.well-known/agent-skills/artifacts/alpha.tar.gz'));
-  const { names, text } = tarNames(artifact);
+  const { names, text, buf } = tarNames(artifact);
   assert.ok(names.includes('SKILL.md'));
   assert.ok(names.includes('references/guide.md'));
   assert.ok(names.includes('scripts/run.js'));
   assert.ok(names.includes('assets/img.png'), 'binary files are archived too');
+  assert.ok(buf.includes(Buffer.from([0x89, 0x50, 0x00, 0xff])), 'binary bytes intact in archive');
   assert.ok(text.includes('# Alpha'));
   assert.ok(text.includes('# Guide'));
 });

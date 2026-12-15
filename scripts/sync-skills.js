@@ -80,6 +80,7 @@ async function syncSkills({
   lockfilePath,
   curationPath,
   outPath,
+  skillFilesDir,
   fetchStars = defaultFetchStars,
   cachedStars = {},
 }) {
@@ -90,6 +91,7 @@ async function syncSkills({
     ? JSON.parse(fs.readFileSync(curationPath, 'utf8'))
     : { skills: {} };
   const overrides = curation.skills || {};
+  const filesRoot = skillFilesDir || (outPath ? path.join(path.dirname(outPath), 'skill-files') : null);
 
   const dirs = fs.readdirSync(skillsRoot, { withFileTypes: true })
     .filter((d) => d.isDirectory())
@@ -104,8 +106,8 @@ async function syncSkills({
     const raw = fs.existsSync(skillMd) ? fs.readFileSync(skillMd, 'utf8') : '';
     const { data, content: body } = parseFrontmatter(raw);
     const locked = (lock.skills || {})[slug] || {};
-    const mine = overrides[slug] || {};
-    const sourceRepo = cleanRepo(mine.sourceRepo) || cleanRepo(locked.source);
+    const override = overrides[slug] || {};
+    const sourceRepo = cleanRepo(override.sourceRepo) || cleanRepo(locked.source);
 
     let stars = null;
     if (sourceRepo) {
@@ -121,33 +123,46 @@ async function syncSkills({
 
     const files = listFiles(dir);
     const fileContents = {};
-    const fileBlobs = {};
+    const binaries = [];
     for (const rel of files) {
       const bytes = fs.readFileSync(path.join(dir, ...rel.split('/')));
-      if (bytes.subarray(0, 8000).includes(0)) fileBlobs[rel] = bytes.toString('base64');
+      if (bytes.subarray(0, 8000).includes(0)) binaries.push([rel, bytes]);
       else fileContents[rel] = bytes.toString('utf8');
+    }
+    if (filesRoot) {
+      const slugDir = path.join(filesRoot, slug);
+      fs.rmSync(slugDir, { recursive: true, force: true });
+      for (const [rel, bytes] of binaries) {
+        const dest = path.join(slugDir, ...rel.split('/'));
+        fs.mkdirSync(path.dirname(dest), { recursive: true });
+        fs.writeFileSync(dest, bytes);
+      }
     }
     skills.push({
       slug,
       name: data.name || slug,
       description: data.description || '',
       frontmatter: JSON.parse(JSON.stringify(data)),
-      raw,
       body,
       fileContents,
-      fileBlobs,
       sourceRepo,
       stars,
       installedAt: locked.installedAt || null,
       updatedAt: locked.updatedAt || null,
-      featured: Boolean(mine.featured),
-      note: mine.note || '',
-      topics: Array.isArray(mine.topics) && mine.topics.length
-        ? mine.topics.filter((t) => typeof t === 'string' && t.trim())
+      featured: Boolean(override.featured),
+      note: override.note || '',
+      topics: Array.isArray(override.topics) && override.topics.length
+        ? override.topics.filter((t) => typeof t === 'string' && t.trim())
         : classifyTopics({ slug, name: data.name || slug, description: data.description || '' }),
       hasScripts: files.some((f) => f.startsWith('scripts/')),
       files,
     });
+  }
+
+  if (filesRoot && fs.existsSync(filesRoot)) {
+    for (const entry of fs.readdirSync(filesRoot)) {
+      if (!dirs.includes(entry)) fs.rmSync(path.join(filesRoot, entry), { recursive: true, force: true });
+    }
   }
 
   skills.sort((a, b) =>

@@ -69,6 +69,7 @@ export default async function SkillPage({ params }) {
   if (!skill) notFound();
 
   const command = installCommand(skill);
+  const skillMd = skill.fileContents?.['SKILL.md'] || '';
 
   return (
     <article>
@@ -110,8 +111,8 @@ export default async function SkillPage({ params }) {
       <div className="mb-6 flex flex-wrap items-center gap-2 rounded-lg border border-zinc-200 bg-zinc-100 px-4 py-3 dark:border-zinc-800 dark:bg-zinc-900">
         <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-[13px]">{command}</code>
         <CopyButton text={command} label="Copy" ariaLabel="Copy install command" />
-        <CopyButton text={skill.raw} label="Copy SKILL.md" ariaLabel="Copy SKILL.md" />
-        <DownloadButton raw={skill.raw} />
+        <CopyButton text={skillMd} label="Copy SKILL.md" ariaLabel="Copy SKILL.md" />
+        <DownloadButton raw={skillMd} />
       </div>
 
       <MetaRows frontmatter={skill.frontmatter || {}} />

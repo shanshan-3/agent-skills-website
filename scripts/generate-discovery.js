@@ -34,15 +34,19 @@ function tarHeader(name, mode, size) {
   return header;
 }
 
-function buildSkillArchive(skill) {
+function buildSkillArchive(skill, skillFilesDir) {
   const byPath = new Map();
   for (const [rel, content] of Object.entries(skill.fileContents || {})) {
     byPath.set(rel, Buffer.from(content, 'utf8'));
   }
-  for (const [rel, b64] of Object.entries(skill.fileBlobs || {})) {
-    byPath.set(rel, Buffer.from(b64, 'base64'));
+  if (skillFilesDir) {
+    for (const rel of skill.files || []) {
+      if (byPath.has(rel)) continue;
+      const file = path.join(skillFilesDir, skill.slug, ...rel.split('/'));
+      if (fs.existsSync(file)) byPath.set(rel, fs.readFileSync(file));
+    }
   }
-  byPath.set('SKILL.md', Buffer.from(skill.raw || '', 'utf8'));
+  byPath.set('SKILL.md', Buffer.from(skill.fileContents?.['SKILL.md'] ?? skill.raw ?? '', 'utf8'));
   const files = [...byPath.entries()]
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([p, body]) => ({ path: p, body, mode: p.startsWith('scripts/') ? 0o755 : 0o644 }));
@@ -63,14 +67,14 @@ function entryName(skill) {
   return skill.slug;
 }
 
-function writeIndex(scopeDir, skills) {
+function writeIndex(scopeDir, skills, skillFilesDir) {
   const artifactsDir = path.join(scopeDir, 'artifacts');
   fs.mkdirSync(artifactsDir, { recursive: true });
   const entries = [];
   for (const skill of skills) {
     const name = entryName(skill);
     if (!NAME_RE.test(name)) continue;
-    const artifact = buildSkillArchive(skill);
+    const artifact = buildSkillArchive(skill, skillFilesDir);
     const file = `${name}.tar.gz`;
     fs.writeFileSync(path.join(artifactsDir, file), artifact);
     entries.push({
@@ -86,7 +90,8 @@ function writeIndex(scopeDir, skills) {
   return index;
 }
 
-function generateDiscovery({ catalogPath, curationPath, outDir, resources = [] }) {
+function generateDiscovery({ catalogPath, curationPath, outDir, resources = [], skillFilesDir }) {
+  const filesDir = skillFilesDir || path.join(path.dirname(catalogPath), 'skill-files');
   const catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
   const curation = JSON.parse(fs.readFileSync(curationPath, 'utf8'));
   const skills = catalog.skills || [];
@@ -96,12 +101,12 @@ function generateDiscovery({ catalogPath, curationPath, outDir, resources = [] }
     .filter((p) => p.slug && p.skills.length);
 
   const localSkills = skills.filter((s) => !s.sourceRepo);
-  const rootIndex = writeIndex(path.join(outDir, '.well-known/agent-skills'), localSkills);
+  const rootIndex = writeIndex(path.join(outDir, '.well-known/agent-skills'), localSkills, filesDir);
   for (const skill of localSkills) {
-    writeIndex(path.join(outDir, 's', skill.slug, '.well-known/agent-skills'), [skill]);
+    writeIndex(path.join(outDir, 's', skill.slug, '.well-known/agent-skills'), [skill], filesDir);
   }
   for (const pack of packs) {
-    writeIndex(path.join(outDir, 'p', pack.slug, '.well-known/agent-skills'), pack.skills);
+    writeIndex(path.join(outDir, 'p', pack.slug, '.well-known/agent-skills'), pack.skills, filesDir);
   }
 
   const skillsJson = {
