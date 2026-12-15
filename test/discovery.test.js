@@ -75,6 +75,21 @@ test('root well-known index contains only Local Skills in v0.2.0 shape with vali
   }
 });
 
+test('per-skill scoped indexes exist for Local Skills only, with valid artifacts', () => {
+  const f = fixture();
+  generateDiscovery({ catalogPath: f.catalogPath, curationPath: f.curationPath, outDir: f.outDir });
+  for (const slug of ['alpha', 'gamma']) {
+    const scopeDir = path.join(f.outDir, 's', slug, '.well-known/agent-skills');
+    const index = JSON.parse(fs.readFileSync(path.join(scopeDir, 'index.json'), 'utf8'));
+    assert.equal(index.$schema, SCHEMA);
+    assert.deepEqual(index.skills.map((s) => s.name), [slug]);
+    const entry = index.skills[0];
+    const artifact = fs.readFileSync(path.join(scopeDir, entry.url));
+    assert.equal(`sha256:${crypto.createHash('sha256').update(artifact).digest('hex')}`, entry.digest);
+  }
+  assert.equal(fs.existsSync(path.join(f.outDir, 's/beta')), false, 'GitHub-backed skills get no per-skill scope');
+});
+
 test('archive artifacts contain SKILL.md and bundled text files', () => {
   const f = fixture();
   generateDiscovery({ catalogPath: f.catalogPath, curationPath: f.curationPath, outDir: f.outDir });

@@ -27,6 +27,15 @@ test('well-known indexes are served in v0.2.0 shape', async ({ request }) => {
   expect(pack.skills.map((s) => s.name)).toContain('animate-expo');
 });
 
+test('per-skill scoped well-known index resolves for local skills', async ({ request }) => {
+  const index = await (await request.get('/s/design/.well-known/agent-skills/index.json')).json();
+  expect(index.skills.map((s) => s.name)).toEqual(['design']);
+  const entry = index.skills[0];
+  expect(entry.digest).toMatch(/^sha256:[a-f0-9]{64}$/);
+  const artifact = await request.get(`/s/design/.well-known/agent-skills/${entry.url}`);
+  expect(artifact.ok()).toBeTruthy();
+});
+
 test('skills.json and llms.txt are emitted', async ({ request }) => {
   const skillsJson = await (await request.get('/skills.json')).json();
   expect(skillsJson.skills.length).toBeGreaterThan(0);

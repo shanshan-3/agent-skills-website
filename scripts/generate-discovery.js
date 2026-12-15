@@ -92,10 +92,11 @@ function generateDiscovery({ catalogPath, curationPath, outDir, resources = [] }
     .map((p) => ({ ...p, skills: (p.skills || []).map((slug) => bySlug.get(slug)).filter(Boolean) }))
     .filter((p) => p.slug && p.skills.length);
 
-  const rootIndex = writeIndex(
-    path.join(outDir, '.well-known/agent-skills'),
-    skills.filter((s) => !s.sourceRepo),
-  );
+  const localSkills = skills.filter((s) => !s.sourceRepo);
+  const rootIndex = writeIndex(path.join(outDir, '.well-known/agent-skills'), localSkills);
+  for (const skill of localSkills) {
+    writeIndex(path.join(outDir, 's', skill.slug, '.well-known/agent-skills'), [skill]);
+  }
   for (const pack of packs) {
     writeIndex(path.join(outDir, 'p', pack.slug, '.well-known/agent-skills'), pack.skills);
   }

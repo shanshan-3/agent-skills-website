@@ -6,7 +6,7 @@
 
 **Status:** ready-for-agent
 
-- [ ] Static build emits `/s/<slug>/.well-known/agent-skills/index.json` plus artifact for every Local Skill (currently 8)
-- [ ] Each scoped index is valid v0.2.0 shape with correct sha256 digest for its artifact
-- [ ] The URL shown on Local Skill detail pages resolves to an existing endpoint in the built output
-- [ ] Node tests cover per-skill scoped indexes alongside root/Pack indexes; full suite and e2e stay green
+- [x] Static build emits `/s/<slug>/.well-known/agent-skills/index.json` plus artifact for every Local Skill (currently 8)
+- [x] Each scoped index is valid v0.2.0 shape with correct sha256 digest for its artifact
+- [x] The URL shown on Local Skill detail pages resolves to an existing endpoint in the built output
+- [x] Node tests cover per-skill scoped indexes alongside root/Pack indexes; full suite and e2e stay green
