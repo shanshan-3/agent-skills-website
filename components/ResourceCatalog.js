@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import { SEARCH_INPUT_ATTR } from '../lib/search-input';
 
 export default function ResourceCatalog({ resources }) {
   const [query, setQuery] = useState('');
@@ -25,7 +26,7 @@ export default function ResourceCatalog({ resources }) {
     <div>
       <div className="mb-4 flex flex-wrap gap-2">
         <input
-          data-search-input
+          {...{ [SEARCH_INPUT_ATTR]: true }}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search resources by title, domain, or note…"

@@ -146,8 +146,7 @@ test('sync stores binary files on disk under skill-files and oversized text in f
     skillsRoot: f.skillsRoot,
     lockfilePath: f.lockfilePath,
     curationPath: f.curationPath,
-    outPath: path.join(f.root, 'catalog.json'),
-    skillFilesDir: path.join(f.root, 'data', 'skill-files'),
+    outPath: path.join(f.root, 'data', 'catalog.json'),
     fetchStars: async () => null,
   });
   const alpha = catalog.skills.find((s) => s.slug === 'alpha');
@@ -174,7 +173,6 @@ test('sync stores a binary with no NUL in its first 8000 bytes byte-for-byte on 
     lockfilePath: f.lockfilePath,
     curationPath: f.curationPath,
     outPath: path.join(f.root, 'data', 'catalog.json'),
-    skillFilesDir: path.join(f.root, 'data', 'skill-files'),
     fetchStars: async () => null,
   });
   const alpha = catalog.skills.find((s) => s.slug === 'alpha');

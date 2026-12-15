@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { slugifyTopic } from '../lib/topics';
+import { SEARCH_INPUT_ATTR } from '../lib/search-input';
 
 const selectClass =
   'rounded-md border border-zinc-300 bg-white px-2 py-1.5 font-mono text-[12px] text-zinc-700 outline-none focus:border-zinc-500 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:focus:border-zinc-500';
@@ -21,7 +22,7 @@ export default function Catalog({ skills, topics = [], repos = [], packs = [] })
   const [pack, setPack] = useState('');
   const [featuredOnly, setFeaturedOnly] = useState(false);
 
-  const packSlugs = useMemo(
+  const packSkillSlugs = useMemo(
     () => (pack ? new Set((packs.find((p) => p.slug === pack) || {}).skillSlugs || []) : null),
     [packs, pack],
   );
@@ -32,17 +33,17 @@ export default function Catalog({ skills, topics = [], repos = [], packs = [] })
       if (q && !matches(s, q)) return false;
       if (topic && !(s.topics || []).some((t) => slugifyTopic(t) === topic)) return false;
       if (repo && s.sourceRepo !== repo) return false;
-      if (packSlugs && !packSlugs.has(s.slug)) return false;
+      if (packSkillSlugs && !packSkillSlugs.has(s.slug)) return false;
       if (featuredOnly && !s.featured) return false;
       return true;
     });
-  }, [skills, query, topic, repo, packSlugs, featuredOnly]);
+  }, [skills, query, topic, repo, packSkillSlugs, featuredOnly]);
 
   return (
     <div>
       <div className="relative mb-6">
         <input
-          data-search-input
+          {...{ [SEARCH_INPUT_ATTR]: true }}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search skills, topics, repos…"

@@ -22,7 +22,7 @@ function fixture() {
     return {
       slug: 'alpha', name: 'alpha', description: 'Alpha desc', sourceRepo: null,
       raw,
-      body: '# Alpha\n', topics: ['Engineering'], featured: false, hasScripts: true,
+      topics: ['Engineering'], featured: false, hasScripts: true,
       files: ['SKILL.md', 'references/guide.md', 'scripts/run.js'],
       ...over,
       fileContents: { 'SKILL.md': raw, ...(over.fileContents || {}) },

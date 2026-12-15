@@ -35,6 +35,12 @@ test('file tree previews bundled markdown files', async ({ page }) => {
   await expect(page.locator('aside').getByText('Building Animations in Expo')).toBeVisible();
 });
 
+test('companion markdown preview keeps its frontmatter; only SKILL.md is stripped', async ({ page }) => {
+  await page.goto('/skills/skills/react-navigation');
+  await page.getByRole('button', { name: 'references/bottom-tabs.md', exact: true }).click();
+  await expect(page.getByText('title: Bottom Tabs')).toBeVisible();
+});
+
 test('local skill falls back to well-known install URL and warns about scripts', async ({ page }) => {
   await page.goto('/skills/skills/design');
   await expect(page.getByText(/npx skills add .*\/s\/design/)).toBeVisible();

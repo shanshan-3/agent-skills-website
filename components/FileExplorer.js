@@ -7,7 +7,8 @@ export default function FileExplorer({ files, contents }) {
   const [selected, setSelected] = useState(null);
   const rawContent = selected ? contents[selected] : undefined;
   const isMd = selected && /\.md$/i.test(selected);
-  const content = isMd && rawContent ? rawContent.replace(/^---\r?\n[\s\S]*?\r?\n---[ \t]*\r?\n?/, '') : rawContent;
+  const isSkillMd = selected && selected.split('/').pop() === 'SKILL.md';
+  const content = isSkillMd && rawContent ? rawContent.replace(/^---\r?\n[\s\S]*?\r?\n---[ \t]*\r?\n?/, '') : rawContent;
 
   return (
     <div className="overflow-hidden rounded-lg border border-zinc-200 dark:border-zinc-800">

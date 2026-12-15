@@ -89,7 +89,6 @@ async function syncSkills({
   lockfilePath,
   curationPath,
   outPath,
-  skillFilesDir,
   fetchStars = defaultFetchStars,
   cachedStars = {},
 }) {
@@ -100,10 +99,11 @@ async function syncSkills({
     ? JSON.parse(fs.readFileSync(curationPath, 'utf8'))
     : { skills: {} };
   const overrides = curation.skills || {};
-  // Always derived when not configured, so binaries are never discarded.
-  // No-outPath mode anchors beside skillsRoot; generation callers pass skillFilesDir explicitly there.
-  const filesRoot = skillFilesDir
-    || (outPath ? path.join(path.dirname(outPath), 'skill-files') : path.join(path.dirname(skillsRoot), 'skill-files'));
+  // Always derived, so binaries are never discarded.
+  // No-outPath mode anchors beside skillsRoot.
+  const filesRoot = outPath
+    ? path.join(path.dirname(outPath), 'skill-files')
+    : path.join(path.dirname(skillsRoot), 'skill-files');
 
   const dirs = fs.readdirSync(skillsRoot, { withFileTypes: true })
     .filter((d) => d.isDirectory())

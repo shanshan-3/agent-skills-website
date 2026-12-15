@@ -116,8 +116,8 @@ function writeIndex(scopeDir, prepared) {
   return prepared.index;
 }
 
-function generateDiscovery({ catalogPath, curationPath, outDir, resources = [], skillFilesDir }) {
-  const filesDir = skillFilesDir || path.join(path.dirname(catalogPath), 'skill-files');
+function generateDiscovery({ catalogPath, curationPath, outDir, resources = [] }) {
+  const filesDir = path.join(path.dirname(catalogPath), 'skill-files');
   const catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
   const curation = JSON.parse(fs.readFileSync(curationPath, 'utf8'));
   const skills = catalog.skills || [];
