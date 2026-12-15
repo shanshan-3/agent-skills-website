@@ -14,10 +14,11 @@ const DEV_DOMAIN_SUFFIXES = [
   'nextjs.org', 'typescriptlang.org', 'vercel.com', 'w3.org',
   'readthedocs.io', 'docs.rs', 'pkg.go.dev', 'docs.python.org',
   'postgresql.org', 'docker.com', 'kubernetes.io', 'tailwindcss.com',
-  'angular.io', 'vuejs.org', 'svelte.dev',
+  'angular.io', 'vuejs.org', 'svelte.dev', 'shadcn.com', 'huggingface.co',
+  'excalidraw.com',
 ];
 
-const DEV_KEYWORDS = /\b(api|docs?|documentation|tutorial|guide|framework|sdk|cli|npm|node|react|typescript|javascript|python|rust|golang|docker|kubernetes|postgres(?:ql)?|sql|linux|github|code|programming|developer|software|tailwind|next\.?js|vue|angular|svelte|css|html)\b/i;
+const DEV_KEYWORDS = /\b(api|docs?|documentation|tutorial|guide|framework|sdk|cli|npm|node|react|typescript|javascript|python|rust|golang|docker|kubernetes|postgres(?:ql)?|sql|linux|github|code|programming|developer|software|tailwind|next\.?js|vue|angular|svelte|css|html|ui|ux|design|icons?|components?|svg|illustrat\w*|whiteboard|learning|course|roadmap|open\s*source|playground|library)\b/i;
 const DEV_FOLDER = /^(dev|development|code|coding|programming|engineer|engineering|docs|documentation|work\s*-\s*dev)$/i;
 
 function decodeEntities(text) {

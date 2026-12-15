@@ -1,26 +1,518 @@
 {
-  "generatedAt": "2026-12-15T00:00:00.000Z",
+  "generatedAt": "2026-12-15T12:30:11.906Z",
   "resources": [
     {
-      "id": "developer-mozilla-org-mdn-web-docs",
-      "title": "MDN Web Docs",
-      "url": "https://developer.mozilla.org/",
-      "domain": "developer.mozilla.org",
+      "id": "headlessui-com-headless-ui-unstyled-fully-accessible-ui-components",
+      "title": "Headless UI - Unstyled, fully accessible UI components",
+      "url": "https://headlessui.com/",
+      "domain": "headlessui.com",
       "topics": [
-        "Web & Performance",
+        "UI & Design"
+      ],
+      "note": "",
+      "featured": false,
+      "folder": [
+        "Bookmarks bar"
+      ]
+    },
+    {
+      "id": "www-ui-skills-com-library-ui-skills",
+      "title": "Library | UI Skills",
+      "url": "https://www.ui-skills.com/library",
+      "domain": "www.ui-skills.com",
+      "topics": [
+        "UI & Design"
+      ],
+      "note": "",
+      "featured": false,
+      "folder": [
+        "Bookmarks bar"
+      ]
+    },
+    {
+      "id": "ui-shadcn-com-shadcn-ui-the-foundation-for-your-design-system",
+      "title": "shadcn/ui - The Foundation for your Design System",
+      "url": "https://ui.shadcn.com/?ref=shadcn.com",
+      "domain": "ui.shadcn.com",
+      "topics": [
+        "UI & Design"
+      ],
+      "note": "",
+      "featured": false,
+      "folder": [
+        "Bookmarks bar"
+      ]
+    },
+    {
+      "id": "daisyui-com-daisyui-tailwind-css-component-library",
+      "title": "daisyUI - Tailwind CSS Component Library",
+      "url": "https://daisyui.com/",
+      "domain": "daisyui.com",
+      "topics": [
+        "UI & Design"
+      ],
+      "note": "",
+      "featured": false,
+      "folder": [
+        "Bookmarks bar"
+      ]
+    },
+    {
+      "id": "reactbits-dev-react-bits-animated-ui-components-for-react",
+      "title": "React Bits - Animated UI Components For React",
+      "url": "https://reactbits.dev/",
+      "domain": "reactbits.dev",
+      "topics": [
+        "UI & Design"
+      ],
+      "note": "",
+      "featured": false,
+      "folder": [
+        "Bookmarks bar"
+      ]
+    },
+    {
+      "id": "21st-dev-react-components-templates-themes-12-000-crafted-ui-21st-21st",
+      "title": "React Components, Templates & Themes — 12,000+ Crafted UI | 21st | 21st",
+      "url": "https://21st.dev/",
+      "domain": "21st.dev",
+      "topics": [
+        "UI & Design"
+      ],
+      "note": "",
+      "featured": false,
+      "folder": [
+        "Bookmarks bar"
+      ]
+    },
+    {
+      "id": "tailwindcss-com-installing-tailwind-css-with-vite-tailwind-css",
+      "title": "Installing Tailwind CSS with Vite - Tailwind CSS",
+      "url": "https://tailwindcss.com/docs/installation/using-vite",
+      "domain": "tailwindcss.com",
+      "topics": [
+        "UI & Design"
+      ],
+      "note": "",
+      "featured": false,
+      "folder": [
+        "Bookmarks bar"
+      ]
+    },
+    {
+      "id": "molkit-prod-vercel-app-molkit-tools-learning-resources",
+      "title": "MolKit - Tools, Learning & Resources",
+      "url": "https://molkit-prod.vercel.app/",
+      "domain": "molkit-prod.vercel.app",
+      "topics": [
         "Engineering Workflow"
       ],
       "note": "",
       "featured": false,
-      "folder": []
+      "folder": [
+        "Bookmarks bar"
+      ]
     },
     {
-      "id": "react-dev-react-docs",
-      "title": "React Docs",
-      "url": "https://react.dev/",
-      "domain": "react.dev",
+      "id": "cleverhumanizer-ai-clever-ai-humanizer-humanize-ai-100-free-unlimited-words",
+      "title": "Clever AI Humanizer - Humanize AI 100% Free, Unlimited words",
+      "url": "https://cleverhumanizer.ai/",
+      "domain": "cleverhumanizer.ai",
+      "topics": [
+        "Writing & Copy"
+      ],
+      "note": "",
+      "featured": false,
+      "folder": [
+        "Bookmarks bar"
+      ]
+    },
+    {
+      "id": "devsheets-io-all-developer-cheat-sheets",
+      "title": "All Developer Cheat Sheets",
+      "url": "https://devsheets.io/sheets",
+      "domain": "devsheets.io",
+      "topics": [
+        "Engineering Workflow"
+      ],
+      "note": "",
+      "featured": false,
+      "folder": [
+        "Bookmarks bar"
+      ]
+    },
+    {
+      "id": "nosignups-net-nosignups-open-source-tools-zero-bullsh-t",
+      "title": "NoSignups - Open Source Tools. Zero Bullsh*t.",
+      "url": "https://nosignups.net/",
+      "domain": "nosignups.net",
+      "topics": [
+        "Engineering Workflow"
+      ],
+      "note": "",
+      "featured": false,
+      "folder": [
+        "Bookmarks bar"
+      ]
+    },
+    {
+      "id": "htmlcheatsheet-com-free-online-interactive-html-cheat-sheet",
+      "title": "Free Online Interactive HTML Cheat Sheet",
+      "url": "https://htmlcheatsheet.com/",
+      "domain": "htmlcheatsheet.com",
+      "topics": [
+        "Engineering Workflow"
+      ],
+      "note": "",
+      "featured": false,
+      "folder": [
+        "Bookmarks bar"
+      ]
+    },
+    {
+      "id": "scrimba-com-scrimba-course-roadmap",
+      "title": "Scrimba Course Roadmap",
+      "url": "https://scrimba.com/roadmap",
+      "domain": "scrimba.com",
+      "topics": [
+        "Engineering Workflow"
+      ],
+      "note": "",
+      "featured": false,
+      "folder": [
+        "Bookmarks bar"
+      ]
+    },
+    {
+      "id": "excalidraw-com-excalidraw-whiteboard",
+      "title": "Excalidraw Whiteboard",
+      "url": "https://excalidraw.com/",
+      "domain": "excalidraw.com",
+      "topics": [
+        "Engineering Workflow"
+      ],
+      "note": "",
+      "featured": false,
+      "folder": [
+        "Bookmarks bar"
+      ]
+    },
+    {
+      "id": "huggingface-co-welcome-hugging-face",
+      "title": "Welcome - Hugging Face",
+      "url": "https://huggingface.co/welcome",
+      "domain": "huggingface.co",
+      "topics": [
+        "Engineering Workflow"
+      ],
+      "note": "",
+      "featured": false,
+      "folder": [
+        "Bookmarks bar"
+      ]
+    },
+    {
+      "id": "solar-icons-vercel-app-solar-icons-solar-icons",
+      "title": "Solar Icons | Solar Icons",
+      "url": "https://solar-icons.vercel.app/",
+      "domain": "solar-icons.vercel.app",
+      "topics": [
+        "UI & Design"
+      ],
+      "note": "",
+      "featured": false,
+      "folder": [
+        "Bookmarks bar"
+      ]
+    },
+    {
+      "id": "www-originkit-dev-originkit-free-animated-component-library-for-modern-websites",
+      "title": "Originkit — Free Animated component library for modern websites",
+      "url": "https://www.originkit.dev/",
+      "domain": "www.originkit.dev",
+      "topics": [
+        "UI & Design"
+      ],
+      "note": "",
+      "featured": false,
+      "folder": [
+        "Bookmarks bar"
+      ]
+    },
+    {
+      "id": "beui-dev-animated-components-for-react-and-next-js-beui",
+      "title": "Animated Components for React and Next.js · beUI",
+      "url": "https://beui.dev/",
+      "domain": "beui.dev",
+      "topics": [
+        "UI & Design"
+      ],
+      "note": "",
+      "featured": false,
+      "folder": [
+        "Bookmarks bar"
+      ]
+    },
+    {
+      "id": "coddy-tech-learn-to-code-free-online-python-js-15-coddy-tech",
+      "title": "Learn to Code Free Online - Python, JS & 15+ | Coddy.Tech",
+      "url": "https://coddy.tech/",
+      "domain": "coddy.tech",
+      "topics": [
+        "Engineering Workflow"
+      ],
+      "note": "",
+      "featured": false,
+      "folder": [
+        "Bookmarks bar"
+      ]
+    },
+    {
+      "id": "quickref-me-quickref-me-quick-reference-cheat-sheet",
+      "title": "QuickRef.ME - Quick Reference Cheat Sheet",
+      "url": "https://quickref.me/index.html",
+      "domain": "quickref.me",
+      "topics": [
+        "Engineering Workflow"
+      ],
+      "note": "",
+      "featured": false,
+      "folder": [
+        "Bookmarks bar"
+      ]
+    },
+    {
+      "id": "ra-ui-com-ra-ui-react-native-component-library",
+      "title": "ra-ui — React Native Component Library",
+      "url": "https://ra-ui.com/",
+      "domain": "ra-ui.com",
       "topics": [
         "UI & Design",
+        "Mobile & Expo"
+      ],
+      "note": "",
+      "featured": false,
+      "folder": [
+        "Bookmarks bar"
+      ]
+    },
+    {
+      "id": "icons8-com-icons8-icons-illustrations-and-3d-for-designers-and-ai-agents",
+      "title": "Icons8 - Icons, Illustrations and 3D for Designers and AI Agents",
+      "url": "https://icons8.com/",
+      "domain": "icons8.com",
+      "topics": [
+        "UI & Design"
+      ],
+      "note": "",
+      "featured": false,
+      "folder": [
+        "Bookmarks bar"
+      ]
+    },
+    {
+      "id": "tabler-io-tabler-icons-6200-free-vector-icons-for-web-design",
+      "title": "Tabler Icons: 6200+ free vector icons for web design",
+      "url": "https://tabler.io/icons",
+      "domain": "tabler.io",
+      "topics": [
+        "UI & Design"
+      ],
+      "note": "",
+      "featured": false,
+      "folder": [
+        "Bookmarks bar"
+      ]
+    },
+    {
+      "id": "storyset-com-storyset-customize-animate-and-download-illustration-for-free",
+      "title": "Storyset | Customize, animate and download illustration for free",
+      "url": "https://storyset.com/",
+      "domain": "storyset.com",
+      "topics": [
+        "UI & Design"
+      ],
+      "note": "",
+      "featured": false,
+      "folder": [
+        "Bookmarks bar"
+      ]
+    },
+    {
+      "id": "devdocs-io-devdocs-api-documentation",
+      "title": "DevDocs API Documentation",
+      "url": "https://devdocs.io/",
+      "domain": "devdocs.io",
+      "topics": [
+        "Engineering Workflow"
+      ],
+      "note": "",
+      "featured": false,
+      "folder": [
+        "Bookmarks bar"
+      ]
+    },
+    {
+      "id": "expokit-in-react-native-ui-kit-for-expo-docs-expokit",
+      "title": "React Native UI Kit for Expo — Docs — ExpoKit",
+      "url": "https://expokit.in/docs",
+      "domain": "expokit.in",
+      "topics": [
+        "UI & Design",
+        "Mobile & Expo"
+      ],
+      "note": "",
+      "featured": false,
+      "folder": [
+        "Bookmarks bar"
+      ]
+    },
+    {
+      "id": "git-wrapped-com-github-wrapped-2026-your-year-in-code-on-github",
+      "title": "GitHub Wrapped 2026 – Your Year in Code on GitHub",
+      "url": "https://git-wrapped.com/",
+      "domain": "git-wrapped.com",
+      "topics": [
+        "Engineering Workflow"
+      ],
+      "note": "",
+      "featured": false,
+      "folder": [
+        "Bookmarks bar"
+      ]
+    },
+    {
+      "id": "aiuxplayground-com-ai-ux-playground-design-patterns-teardowns-prompts-skills",
+      "title": "AI UX Playground: Design Patterns, Teardowns, Prompts & Skills",
+      "url": "https://aiuxplayground.com/",
+      "domain": "aiuxplayground.com",
+      "topics": [
+        "UI & Design"
+      ],
+      "note": "",
+      "featured": false,
+      "folder": [
+        "Bookmarks bar"
+      ]
+    },
+    {
+      "id": "jellykit-dev-jellykit-site-500-free-online-tools-no-upload",
+      "title": "JellyKit Site — 500+ Free Online Tools, No Upload",
+      "url": "https://jellykit.dev/",
+      "domain": "jellykit.dev",
+      "topics": [
+        "Engineering Workflow"
+      ],
+      "note": "",
+      "featured": false,
+      "folder": [
+        "Bookmarks bar"
+      ]
+    },
+    {
+      "id": "odin-lang-org-odin-programming-language",
+      "title": "Odin Programming Language",
+      "url": "https://odin-lang.org/",
+      "domain": "odin-lang.org",
+      "topics": [
+        "Engineering Workflow"
+      ],
+      "note": "",
+      "featured": false,
+      "folder": [
+        "Bookmarks bar"
+      ]
+    },
+    {
+      "id": "llmrun-dev-can-i-run-this-llm-ai-model-hardware-checker-llmrun",
+      "title": "Can I Run This LLM? AI Model Hardware Checker | llmrun",
+      "url": "https://llmrun.dev/",
+      "domain": "llmrun.dev",
+      "topics": [
+        "Engineering Workflow"
+      ],
+      "note": "",
+      "featured": false,
+      "folder": [
+        "Bookmarks bar"
+      ]
+    },
+    {
+      "id": "designmd-app-design-md-library-759-design-systems-for-ai-agents",
+      "title": "DESIGN.md Library — 759 Design Systems for AI Agents",
+      "url": "https://designmd.app/library",
+      "domain": "designmd.app",
+      "topics": [
+        "UI & Design"
+      ],
+      "note": "",
+      "featured": false,
+      "folder": [
+        "Bookmarks bar"
+      ]
+    },
+    {
+      "id": "uwd-generosomm-dev-universal-web-dev-a-free-website-skill-for-ai-coding-tools",
+      "title": "Universal Web Dev: a free website skill for AI coding tools",
+      "url": "https://uwd.generosomm.dev/",
+      "domain": "uwd.generosomm.dev",
+      "topics": [
+        "Engineering Workflow"
+      ],
+      "note": "",
+      "featured": false,
+      "folder": [
+        "Bookmarks bar"
+      ]
+    },
+    {
+      "id": "www-ui-skills-com-animated-sprites-skill-elithrar-ui-skills",
+      "title": "animated-sprites Skill - elithrar | UI Skills",
+      "url": "https://www.ui-skills.com/skills/elithrar/animated-sprites",
+      "domain": "www.ui-skills.com",
+      "topics": [
+        "UI & Design"
+      ],
+      "note": "",
+      "featured": false,
+      "folder": [
+        "Bookmarks bar"
+      ]
+    },
+    {
+      "id": "shipbits-dev-shipbits-open-source-react-ui-components",
+      "title": "Shipbits — Open-source React UI components",
+      "url": "https://shipbits.dev/",
+      "domain": "shipbits.dev",
+      "topics": [
+        "UI & Design"
+      ],
+      "note": "",
+      "featured": false,
+      "folder": [
+        "Bookmarks bar"
+      ]
+    },
+    {
+      "id": "getdesign-md-design-md-pro-build-websites-visually-with-ai-getdesign-md",
+      "title": "DESIGN.md Pro: Build websites visually with AI | getdesign.md",
+      "url": "https://getdesign.md/design-md-pro",
+      "domain": "getdesign.md",
+      "topics": [
+        "UI & Design"
+      ],
+      "note": "",
+      "featured": false,
+      "folder": [
+        "Bookmarks bar"
+      ]
+    },
+    {
+      "id": "quillbot-com-paraphrasing-tool-quillbot-ai",
+      "title": "Paraphrasing Tool | QuillBot AI",
+      "url": "https://quillbot.com/",
+      "domain": "quillbot.com",
+      "topics": [
         "Engineering Workflow"
       ],
       "note": "",
@@ -28,10 +520,10 @@
       "folder": []
     },
     {
-      "id": "nodejs-org-node-js-docs",
-      "title": "Node.js Docs",
-      "url": "https://nodejs.org/docs/",
-      "domain": "nodejs.org",
+      "id": "www-perplexity-ai-perplexity-ai",
+      "title": "Perplexity AI",
+      "url": "https://www.perplexity.ai/",
+      "domain": "www.perplexity.ai",
       "topics": [
         "Engineering Workflow"
       ],

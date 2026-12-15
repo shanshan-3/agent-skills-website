@@ -11,3 +11,5 @@ public/resources.json
 public/llms.txt
 # local bookmark review report from import-bookmarks
 bookmarks-quarantine.json
+# raw Chrome exports (may contain private URLs) — import via npm run import-bookmarks
+bookmarks_*.html

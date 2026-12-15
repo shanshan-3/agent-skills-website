@@ -162,5 +162,24 @@
       ]
     }
   ],
-  "resources": {}
+  "resources": {
+    "https://jellykit.dev/": {
+      "approved": true
+    },
+    "https://llmrun.dev/": {
+      "approved": true
+    },
+    "https://uwd.generosomm.dev/": {
+      "approved": true
+    },
+    "https://cleverhumanizer.ai/": {
+      "approved": true
+    },
+    "https://quillbot.com/": {
+      "approved": true
+    },
+    "https://www.perplexity.ai/": {
+      "approved": true
+    }
+  }
 }

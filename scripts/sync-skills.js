@@ -8,7 +8,7 @@ const TEXT_EXT = /\.(md|txt|js|jsx|ts|tsx|mjs|cjs|py|sh|json|css|html|xml|yml|ya
 const MAX_CONTENT_BYTES = 256 * 1024;
 
 const TOPIC_RULES = [
-  { title: 'UI & Design', slugRe: /design|ui-|frontend|html-|motion|animation|animate|prototype|wireframe|impeccable|emil|taste|logo|break-ui|antislop-ui|antislop-layoutmobile/, descRe: /\b(ui|ux|design|frontend|animation|motion|typography|css|tailwind|visual|wireframe)\b/i },
+  { title: 'UI & Design', slugRe: /design|ui-|frontend|html-|motion|animation|animate|prototype|wireframe|impeccable|emil|taste|logo|break-ui|antislop-ui|antislop-layoutmobile/, descRe: /\b(ui|ux|design|frontend|animation|motion|typography|css|tailwind|visual|wireframe|icons?|components?)\b/i },
   { title: 'Mobile & Expo', slugRe: /expo|mobile|react-native|navigation|appllama/, descRe: /\b(expo|react native|mobile app|ios|android)\b/i },
   { title: 'Writing & Copy', slugRe: /writing|copywrit|humanizer|caveman|readme|teach/, descRe: /\b(writing|copywriting|prose|humanize|readme)\b/i },
   { title: 'Security & Audits', slugRe: /secur|owasp|audit|supabase/, descRe: /\b(security|owasp|audit|vulnerab|supabase)\b/i },
