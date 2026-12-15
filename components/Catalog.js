@@ -2,6 +2,10 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
+import { slugifyTopic } from '../lib/topics';
+
+const selectClass =
+  'rounded-md border border-zinc-300 bg-white px-2 py-1.5 font-mono text-[12px] text-zinc-700 outline-none focus:border-zinc-500 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:focus:border-zinc-500';
 
 function matches(skill, q) {
   const haystack = [skill.name, skill.slug, skill.description, skill.sourceRepo || '', ...(skill.topics || [])]
@@ -10,8 +14,11 @@ function matches(skill, q) {
   return q.split(/\s+/).every((word) => haystack.includes(word));
 }
 
-export default function Catalog({ skills }) {
+export default function Catalog({ skills, topics = [], repos = [] }) {
   const [query, setQuery] = useState('');
+  const [topic, setTopic] = useState('');
+  const [repo, setRepo] = useState('');
+  const [featuredOnly, setFeaturedOnly] = useState(false);
   const inputRef = useRef(null);
 
   useEffect(() => {
@@ -29,8 +36,14 @@ export default function Catalog({ skills }) {
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return q ? skills.filter((s) => matches(s, q)) : skills;
-  }, [skills, query]);
+    return skills.filter((s) => {
+      if (q && !matches(s, q)) return false;
+      if (topic && !(s.topics || []).some((t) => slugifyTopic(t) === topic)) return false;
+      if (repo && s.sourceRepo !== repo) return false;
+      if (featuredOnly && !s.featured) return false;
+      return true;
+    });
+  }, [skills, query, topic, repo, featuredOnly]);
 
   return (
     <div>
@@ -46,13 +59,40 @@ export default function Catalog({ skills }) {
         <kbd className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 rounded border border-zinc-300 px-1.5 font-mono text-[11px] text-zinc-400 dark:border-zinc-700 dark:text-zinc-500">/</kbd>
       </div>
 
+      <div className="mb-4 flex flex-wrap items-center gap-2">
+        <select aria-label="Filter by topic" value={topic} onChange={(e) => setTopic(e.target.value)} className={selectClass}>
+          <option value="">All topics</option>
+          {topics.map((t) => (
+            <option key={t.slug} value={t.slug}>{t.title}</option>
+          ))}
+        </select>
+        <select aria-label="Filter by source repo" value={repo} onChange={(e) => setRepo(e.target.value)} className={selectClass}>
+          <option value="">All source repos</option>
+          {repos.map((r) => (
+            <option key={r} value={r}>{r}</option>
+          ))}
+        </select>
+        <button
+          type="button"
+          aria-pressed={featuredOnly}
+          onClick={() => setFeaturedOnly((v) => !v)}
+          className={`rounded-md border px-2.5 py-1.5 font-mono text-[12px] ${
+            featuredOnly
+              ? 'border-amber-400 bg-amber-50 text-amber-700 dark:border-amber-500/50 dark:bg-amber-950/40 dark:text-amber-300'
+              : 'border-zinc-300 text-zinc-600 hover:border-zinc-500 dark:border-zinc-800 dark:text-zinc-400 dark:hover:border-zinc-500'
+          }`}
+        >
+          Featured
+        </button>
+      </div>
+
       <p className="mb-4 font-mono text-[11px] uppercase tracking-wide text-zinc-500 dark:text-zinc-500">
         {visible.length} {visible.length === 1 ? 'skill' : 'skills'}
       </p>
 
       {visible.length === 0 ? (
         <p className="rounded-lg border border-dashed border-zinc-300 p-10 text-center text-sm text-zinc-500 dark:border-zinc-800 dark:text-zinc-500">
-          No skills match “{query}”.
+          {query ? <>No skills match “{query}”.</> : 'No skills match these filters.'}
         </p>
       ) : (
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

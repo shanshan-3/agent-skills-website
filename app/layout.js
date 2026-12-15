@@ -18,7 +18,10 @@ export default function RootLayout({ children }) {
             <a href="/" className="font-mono text-sm font-semibold tracking-tight">
               shanshan-3 <span className="font-normal text-zinc-500 dark:text-zinc-500">/ agent-skills</span>
             </a>
-            <ThemeToggle />
+            <nav className="flex items-center gap-4">
+              <a href="/topic" className="font-mono text-[12px] text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100">Topics</a>
+              <ThemeToggle />
+            </nav>
           </div>
         </header>
         <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">{children}</main>

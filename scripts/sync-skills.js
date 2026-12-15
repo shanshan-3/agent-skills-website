@@ -7,6 +7,28 @@ const REPO_RE = /^[\w.-]+\/[\w.-]+$/;
 const TEXT_EXT = /\.(md|txt|js|jsx|ts|tsx|mjs|cjs|py|sh|json|css|html|xml|yml|yaml|toml|csv|svg)$/i;
 const MAX_CONTENT_BYTES = 256 * 1024;
 
+const TOPIC_RULES = [
+  { title: 'UI & Design', slugRe: /design|ui-|frontend|html-|motion|animation|animate|prototype|wireframe|impeccable|emil|taste|logo|break-ui|antislop-ui|antislop-layoutmobile/, descRe: /\b(ui|ux|design|frontend|animation|motion|typography|css|tailwind|visual|wireframe)\b/i },
+  { title: 'Mobile & Expo', slugRe: /expo|mobile|react-native|navigation|appllama/, descRe: /\b(expo|react native|mobile app|ios|android)\b/i },
+  { title: 'Writing & Copy', slugRe: /writing|copywrit|humanizer|caveman|readme|teach/, descRe: /\b(writing|copywriting|prose|humanize|readme)\b/i },
+  { title: 'Security & Audits', slugRe: /secur|owasp|audit|supabase/, descRe: /\b(security|owasp|audit|vulnerab|supabase)\b/i },
+  { title: 'Web & Performance', slugRe: /performance|web-vitals|seo|webapp-testing|website-audit/, descRe: /\b(performance|lighthouse|core web vitals|seo|page speed|web vitals)\b/i },
+  { title: 'Engineering Workflow', slugRe: /tdd|implement|spec|ticket|code-review|codebase|architecture|domain|bug|scaffold|pre-commit|typescript|grill|triage|retro|handoff|wayfinder|wizard|prototype|skill-creator|find-skills|setup|loop-me|migrate/, descRe: /\b(testing|debugging|code review|codebase|architecture|workflow|refactor|specification)\b/i },
+];
+
+function slugifyTopic(title) {
+  return String(title).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+
+function classifyTopics({ slug, name, description }) {
+  const slugText = `${slug} ${name}`.toLowerCase();
+  const descText = description || '';
+  const topics = TOPIC_RULES
+    .filter((r) => r.slugRe.test(slugText) || r.descRe.test(descText))
+    .map((r) => r.title);
+  return topics.length ? topics : ['Engineering Workflow'];
+}
+
 function parseFrontmatter(text) {
   const match = text.match(/^---\r?\n([\s\S]*?)\r?\n---[ \t]*\r?\n?/);
   if (!match) return { data: {}, content: text };
@@ -121,7 +143,9 @@ async function syncSkills({
       updatedAt: locked.updatedAt || null,
       featured: Boolean(mine.featured),
       note: mine.note || '',
-      topics: Array.isArray(mine.topics) ? mine.topics : [],
+      topics: Array.isArray(mine.topics) && mine.topics.length
+        ? mine.topics.filter((t) => typeof t === 'string' && t.trim())
+        : classifyTopics({ slug, name: data.name || slug, description: data.description || '' }),
       hasScripts: files.some((f) => f.startsWith('scripts/')),
       files,
     });
@@ -133,7 +157,24 @@ async function syncSkills({
     String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')) ||
     a.slug.localeCompare(b.slug));
 
-  const catalog = { generatedAt: new Date().toISOString(), skills };
+  const topicMap = new Map();
+  for (const skill of skills) {
+    for (const title of skill.topics) {
+      const slug = slugifyTopic(title);
+      const entry = topicMap.get(slug) || { slug, title, count: 0 };
+      entry.count += 1;
+      topicMap.set(slug, entry);
+    }
+  }
+  const canonicalOrder = TOPIC_RULES.map((r) => slugifyTopic(r.title));
+  const topics = [...topicMap.values()].sort((a, b) => {
+    const ia = canonicalOrder.indexOf(a.slug);
+    const ib = canonicalOrder.indexOf(b.slug);
+    if (ia !== -1 || ib !== -1) return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+    return a.title.localeCompare(b.title);
+  });
+
+  const catalog = { generatedAt: new Date().toISOString(), skills, topics };
   if (outPath) {
     fs.mkdirSync(path.dirname(outPath), { recursive: true });
     fs.writeFileSync(outPath, JSON.stringify(catalog, null, 2) + '\n');
@@ -165,4 +206,4 @@ if (require.main === module) {
   main().catch((err) => { console.error(err); process.exit(1); });
 }
 
-module.exports = { syncSkills, parseFrontmatter };
+module.exports = { syncSkills, parseFrontmatter, classifyTopics, slugifyTopic };

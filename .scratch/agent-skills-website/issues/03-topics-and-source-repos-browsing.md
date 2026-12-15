@@ -6,7 +6,7 @@
 
 **Status:** ready-for-agent
 
-- [ ] Homepage supports filtering **Skills** by **Topic**, **Source Repo**, and **Featured** status alongside search
-- [ ] `/topic` and `/topic/<slug>` static pages list canonical **Topics** and their matching **Skills**
-- [ ] `/<owner>/<repo>` static pages render for every **Source Repo** with cached GitHub star count, GitHub repo link, copyable `npx skills add <owner>/<repo>` command, and listed **Skills**
-- [ ] Playwright tests verify filtering on `/` and navigation through `/topic/<slug>` and `/<owner>/<repo>` on the built static export
+- [x] Homepage supports filtering **Skills** by **Topic**, **Source Repo**, and **Featured** status alongside search
+- [x] `/topic` and `/topic/<slug>` static pages list canonical **Topics** and their matching **Skills**
+- [x] `/<owner>/<repo>` static pages render for every **Source Repo** with cached GitHub star count, GitHub repo link, copyable `npx skills add <owner>/<repo>` command, and listed **Skills**
+- [x] Playwright tests verify filtering on `/` and navigation through `/topic/<slug>` and `/<owner>/<repo>` on the built static export

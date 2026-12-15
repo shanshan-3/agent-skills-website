@@ -1,10 +1,13 @@
 import Catalog from '../components/Catalog';
-import { loadSkills } from '../lib/catalog';
+import { loadCatalog, loadSkills } from '../lib/catalog';
 
 export default function HomePage() {
-  const skills = loadSkills().map(({ slug, name, description, sourceRepo, stars, featured, topics, hasScripts }) => ({
+  const all = loadSkills();
+  const skills = all.map(({ slug, name, description, sourceRepo, stars, featured, topics, hasScripts }) => ({
     slug, name, description, sourceRepo, stars, featured, topics, hasScripts,
   }));
+  const repos = [...new Set(all.map((s) => s.sourceRepo).filter(Boolean))].sort();
+  const topics = loadCatalog().topics || [];
   return (
     <>
       <div className="mb-8">
@@ -16,7 +19,7 @@ export default function HomePage() {
           <code className="font-mono text-[13px] text-zinc-900 dark:text-zinc-100">npx skills add</code>.
         </p>
       </div>
-      <Catalog skills={skills} />
+      <Catalog skills={skills} topics={topics} repos={repos} />
     </>
   );
 }

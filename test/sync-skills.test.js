@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { syncSkills, parseFrontmatter } = require('../scripts/sync-skills');
+const { syncSkills, parseFrontmatter, classifyTopics, slugifyTopic } = require('../scripts/sync-skills');
 
 function skillMd(name, description, extra = '') {
   return `---\nname: ${name}\ndescription: ${description}\n${extra}---\n\n# ${name}\nBody.\n`;
@@ -146,6 +146,31 @@ test('sync excludes binary and oversized files from fileContents but keeps them 
   assert.ok(alpha.files.includes('references/big.md'));
   assert.equal(alpha.fileContents['assets/img.png'], undefined);
   assert.equal(alpha.fileContents['references/big.md'], undefined);
+});
+
+test('classifyTopics tags mobile and UI skills from slug and description', () => {
+  const topics = classifyTopics({ slug: 'animate-expo', name: 'animate-expo', description: 'Build animations in React Native and Expo' });
+  assert.ok(topics.includes('Mobile & Expo'));
+  assert.ok(topics.includes('UI & Design'));
+});
+
+test('classifyTopics tags security skills and falls back to Engineering Workflow', () => {
+  assert.ok(classifyTopics({ slug: 'owasp-security', name: 'owasp-security', description: 'Security review' }).includes('Security & Audits'));
+  assert.deepEqual(classifyTopics({ slug: 'beta', name: 'beta', description: 'Beta local skill' }), ['Engineering Workflow']);
+});
+
+test('slugifyTopic makes canonical slugs', () => {
+  assert.equal(slugifyTopic('UI & Design'), 'ui-design');
+  assert.equal(slugifyTopic('Mobile & Expo'), 'mobile-expo');
+  assert.equal(slugifyTopic('Security & Audits'), 'security-audits');
+});
+
+test('catalog.topics aggregates used topics with slugs and counts, curation titles win', async () => {
+  const { catalog } = await run();
+  const bySlug = Object.fromEntries(catalog.topics.map((t) => [t.slug, t]));
+  assert.equal(bySlug.engineering.title, 'Engineering');
+  assert.equal(bySlug.engineering.count, 1, 'gamma curation topic');
+  assert.equal(bySlug['engineering-workflow'].count, 2, 'alpha and beta classified fallback');
 });
 
 test('curation sourceRepo override wins over lockfile', async () => {
