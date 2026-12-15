@@ -1,5 +1,6 @@
 import './globals.css';
 import ThemeToggle from '../components/ThemeToggle';
+import SearchShortcut from '../components/SearchShortcut';
 
 export const metadata = {
   title: 'shanshan-3 — Agent Skills',
@@ -13,6 +14,7 @@ export default function RootLayout({ children }) {
     <html lang="en" className="dark" suppressHydrationWarning>
       <body className="min-h-screen bg-zinc-50 font-sans text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100">
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
+        <SearchShortcut />
         <header className="border-b border-zinc-200 dark:border-zinc-900">
           <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
             <a href="/" className="font-mono text-sm font-semibold tracking-tight">

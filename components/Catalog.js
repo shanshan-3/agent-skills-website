@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { slugifyTopic } from '../lib/topics';
 
@@ -14,25 +14,17 @@ function matches(skill, q) {
   return q.split(/\s+/).every((word) => haystack.includes(word));
 }
 
-export default function Catalog({ skills, topics = [], repos = [] }) {
+export default function Catalog({ skills, topics = [], repos = [], packs = [] }) {
   const [query, setQuery] = useState('');
   const [topic, setTopic] = useState('');
   const [repo, setRepo] = useState('');
+  const [pack, setPack] = useState('');
   const [featuredOnly, setFeaturedOnly] = useState(false);
-  const inputRef = useRef(null);
 
-  useEffect(() => {
-    function onKey(e) {
-      const t = e.target;
-      const typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable);
-      if (e.key === '/' && !typing) {
-        e.preventDefault();
-        inputRef.current?.focus();
-      }
-    }
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, []);
+  const packSlugs = useMemo(
+    () => (pack ? new Set((packs.find((p) => p.slug === pack) || {}).skillSlugs || []) : null),
+    [packs, pack],
+  );
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -40,16 +32,17 @@ export default function Catalog({ skills, topics = [], repos = [] }) {
       if (q && !matches(s, q)) return false;
       if (topic && !(s.topics || []).some((t) => slugifyTopic(t) === topic)) return false;
       if (repo && s.sourceRepo !== repo) return false;
+      if (packSlugs && !packSlugs.has(s.slug)) return false;
       if (featuredOnly && !s.featured) return false;
       return true;
     });
-  }, [skills, query, topic, repo, featuredOnly]);
+  }, [skills, query, topic, repo, packSlugs, featuredOnly]);
 
   return (
     <div>
       <div className="relative mb-6">
         <input
-          ref={inputRef}
+          data-search-input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search skills, topics, repos…"
@@ -70,6 +63,12 @@ export default function Catalog({ skills, topics = [], repos = [] }) {
           <option value="">All source repos</option>
           {repos.map((r) => (
             <option key={r} value={r}>{r}</option>
+          ))}
+        </select>
+        <select aria-label="Filter by pack" value={pack} onChange={(e) => setPack(e.target.value)} className={selectClass}>
+          <option value="">All packs</option>
+          {packs.map((p) => (
+            <option key={p.slug} value={p.slug}>{p.title}</option>
           ))}
         </select>
         <button

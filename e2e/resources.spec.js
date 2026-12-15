@@ -15,6 +15,18 @@ test('resources page searches and filters by topic', async ({ page }) => {
   await expect(page.getByRole('link', { name: /DevDocs API Documentation/ })).toHaveCount(0);
 });
 
+test('/ focuses resource search', async ({ page }) => {
+  await page.goto('/resources');
+  const search = page.getByLabel('Search resources');
+  await expect.poll(async () => {
+    await page.keyboard.press('/');
+    return search.evaluate((el) => document.activeElement === el);
+  }, { timeout: 5000 }).toBe(true);
+  await search.fill('tailwind');
+  await expect(page.getByRole('link', { name: /Installing Tailwind CSS with Vite/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /DevDocs API Documentation/ })).toHaveCount(0);
+});
+
 test('topic page cross-links matching resources', async ({ page }) => {
   await page.goto('/topic/mobile-expo');
   await expect(page.getByRole('heading', { level: 2, name: 'Resources' })).toBeVisible();

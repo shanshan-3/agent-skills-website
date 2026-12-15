@@ -23,6 +23,28 @@ test('/ focuses search and filters skills', async ({ page }) => {
   await expect(page.getByText('antislop', { exact: true })).toHaveCount(0);
 });
 
+test('pack filter narrows catalog and combines with search', async ({ page }) => {
+  await page.getByLabel('Filter by pack').selectOption('mobile-expo');
+  await expect(page.getByText('animate-expo', { exact: true })).toBeVisible();
+  await expect(page.getByText('antislop', { exact: true })).toHaveCount(0);
+
+  await page.getByLabel('Search skills').fill('react');
+  await expect(page.getByText('react-navigation', { exact: true })).toBeVisible();
+  await expect(page.getByText('impeccable', { exact: true })).toHaveCount(0);
+  await expect(page.getByText('design-taste-frontend', { exact: true })).toHaveCount(0);
+
+  await page.getByLabel('Search skills').fill('');
+  await page.getByLabel('Filter by topic').selectOption('ui-design');
+  await expect(page.getByText('animate-expo', { exact: true })).toBeVisible();
+  await expect(page.getByText('react-native-best-practices', { exact: true })).toHaveCount(0);
+  await expect(page.getByText('prototype', { exact: true })).toHaveCount(0);
+
+  await page.getByLabel('Filter by pack').selectOption('');
+  await page.getByLabel('Filter by topic').selectOption('');
+  await expect(page.getByText('antislop', { exact: true })).toBeVisible();
+  await expect(page.getByText('prototype', { exact: true })).toBeVisible();
+});
+
 test('theme toggle persists across reload', async ({ page }) => {
   await page.getByRole('button', { name: 'Switch to light mode' }).click();
   await expect(page.locator('html')).not.toHaveClass(/dark/);

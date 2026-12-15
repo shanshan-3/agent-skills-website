@@ -6,6 +6,8 @@
 
 **Status:** ready-for-agent
 
-- [ ] `/` focuses search on home and on `/resources`; no error on pages without a search input
-- [ ] Home catalog filters by Pack membership (skills belonging to the selected Pack only), combinable with search and other filters
-- [ ] Playwright covers the shortcut on both pages and the Pack filter; full suites stay green
+- [x] `/` focuses search on home and on `/resources`; no error on pages without a search input
+- [x] Home catalog filters by Pack membership (skills belonging to the selected Pack only), combinable with search and other filters
+- [x] Playwright covers the shortcut on both pages and the Pack filter; full suites stay green
+
+**Close-out notes:** site-wide `SearchShortcut` mounted in the root layout focuses the `[data-search-input]` field (home Catalog and Resources) and ignores the key on pages without one — replaces the home-only Catalog handler. Home Pack filter is a `<select>` fed by `getPacks()` slug lists, AND-ed with search/Topic/Source Repo/Featured predicates. Playwright adds Resources `/`, no-search-input (`/packs`, zero pageerrors), and Pack combined with search (`react`) and Topic assertions; unit 25/25, e2e 21/21.

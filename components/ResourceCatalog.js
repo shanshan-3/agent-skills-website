@@ -25,6 +25,7 @@ export default function ResourceCatalog({ resources }) {
     <div>
       <div className="mb-4 flex flex-wrap gap-2">
         <input
+          data-search-input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search resources by title, domain, or note…"

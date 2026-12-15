@@ -1,5 +1,5 @@
 import Catalog from '../components/Catalog';
-import { loadCatalog, loadSkills } from '../lib/catalog';
+import { getPacks, loadCatalog, loadSkills } from '../lib/catalog';
 
 export default function HomePage() {
   const all = loadSkills();
@@ -8,6 +8,7 @@ export default function HomePage() {
   }));
   const repos = [...new Set(all.map((s) => s.sourceRepo).filter(Boolean))].sort();
   const topics = loadCatalog().topics || [];
+  const packs = getPacks().map((p) => ({ slug: p.slug, title: p.title, skillSlugs: p.skills.map((s) => s.slug) }));
   return (
     <>
       <div className="mb-8">
@@ -19,7 +20,7 @@ export default function HomePage() {
           <code className="font-mono text-[13px] text-zinc-900 dark:text-zinc-100">npx skills add</code>.
         </p>
       </div>
-      <Catalog skills={skills} topics={topics} repos={repos} />
+      <Catalog skills={skills} topics={topics} repos={repos} packs={packs} />
     </>
   );
 }

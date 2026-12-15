@@ -10,6 +10,15 @@ test('packs directory navigates to a pack page with install command', async ({ p
   await expect(page.getByRole('link', { name: 'animate-expo' })).toBeVisible();
 });
 
+test('/ is ignored on a page without a search input', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (err) => errors.push(err));
+  await page.goto('/packs');
+  await page.keyboard.press('/');
+  await expect(page.getByRole('heading', { name: 'Packs' })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
 test('well-known indexes are served in v0.2.0 shape', async ({ request }) => {
   const root = await (await request.get('/.well-known/agent-skills/index.json')).json();
   expect(root.$schema).toBe('https://schemas.agentskills.io/discovery/0.2.0/schema.json');
