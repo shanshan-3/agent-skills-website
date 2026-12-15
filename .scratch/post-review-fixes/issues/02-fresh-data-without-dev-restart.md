@@ -6,6 +6,6 @@
 
 **Status:** ready-for-agent
 
-- [ ] No module-level caching of catalog, curation, or resources in server loaders; each read hits disk (small local JSON, negligible cost)
-- [ ] Verified live: with the dev server running, re-running the bookmark import is reflected on `/resources` without restarting the server
-- [ ] Full test suite and build stay green
+- [x] No module-level caching of catalog, curation, or resources in server loaders; each read hits disk (small local JSON, negligible cost)
+- [x] Verified live: with the dev server running, re-running the bookmark import is reflected on `/resources` without restarting the server
+- [x] Full test suite and build stay green
