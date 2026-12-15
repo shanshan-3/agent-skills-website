@@ -12,4 +12,7 @@
 - [x] Sync never discards binaries when no files directory is explicitly configured (derived default always applies)
 - [x] Regeneration prunes stale scopes: removing a Pack or Local Skill and regenerating leaves no stale index or artifacts for it in the generated tree
 - [ ] Node suite covers all of the above; full suites stay green
-  Note: Node suite 35/35 and build green. Playwright 17 pass / 5 fail — the 5 failures are the unprefixed discovery-path requests that ticket 02 exists to fix (pre-existing, unchanged by this ticket).
+
+## Comments
+
+Note: Node suite 35/35 and build green. Playwright 17 pass / 5 fail — the 5 failures are the unprefixed discovery-path requests that ticket 02 exists to fix (pre-existing, unchanged by this ticket).

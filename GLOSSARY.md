@@ -29,7 +29,7 @@ A curated, named bundle of **Skills** published at a dedicated **Well-Known Endp
 _Avoid_: Collection, stack, workflow, bundle
 
 **Well-Known Endpoint**:
-An RFC 8615 path-scoped JSON index (`/.well-known/agent-skills/index.json`) served by the site that exposes **Local Skills** and **Packs** to `npx skills add`.
+An RFC 8615 path-scoped JSON index served by the site that exposes **Local Skills** and **Packs** to `npx skills add`. Scoped under the ADR-0003 subpath deployment (`/skills` in production): the root index (`/skills/.well-known/agent-skills/index.json`), one per **Pack** (`/skills/p/<pack-id>/.well-known/agent-skills/index.json`), and one per **Local Skill** (`/skills/s/<slug>/.well-known/agent-skills/index.json`).
 _Avoid_: Discovery feed, manifest URL
 
 **Curation Manifest**:

@@ -11,4 +11,6 @@
 - [x] File explorer previews `SKILL.md` and any text file; binary files are listed with an honest unavailable note
 - [x] Catalog size and build time remain acceptable (recorded in the ticket close-out); all suites green
 
+## Comments
+
 **Close-out notes:** catalog grew 13.2 MB → 63.9 MB (167 binary files base64-stored; all 81 skills now have contents for every listed file, verified 0 incomplete). Sync ~8 s; full build 62.8 s (was ~19 s with the 13 MB catalog and loader caches). Archive spot-check: `react-native-best-practices` tar.gz contains SKILL.md plus all 12 reference PNGs (system `tar` listing).
