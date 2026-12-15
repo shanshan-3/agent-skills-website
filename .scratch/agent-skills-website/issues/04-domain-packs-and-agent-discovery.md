@@ -6,8 +6,8 @@
 
 **Status:** ready-for-agent
 
-- [ ] **Curation Manifest** supports domain **Pack** definitions (`slug`, `title`, `description`, `topics`, ordered **Skill** slugs) and homepage/nav exposes **Packs**
-- [ ] `/packs` and `/p/<pack-id>` pages render each **Pack**, its member **Skills**, and a copyable `npx skills add` command targeting its **Well-Known Endpoint**
-- [ ] Static build emits valid `/.well-known/agent-skills/index.json` (for **Local Skills**) and `/p/<pack-id>/.well-known/agent-skills/index.json` (for **Packs**) plus raw skill files compatible with `npx skills add`
-- [ ] Static build emits `/skills.json` (excluding **Resources**) and `/llms.txt`
-- [ ] Node pipeline tests validate the generated JSON/RFC 8615 schemas and `/llms.txt`, and Playwright tests verify `/packs` and `/p/<pack-id>` UI flows
+- [x] **Curation Manifest** supports domain **Pack** definitions (`slug`, `title`, `description`, `topics`, ordered **Skill** slugs) and homepage/nav exposes **Packs**
+- [x] `/packs` and `/p/<pack-id>` pages render each **Pack**, its member **Skills**, and a copyable `npx skills add` command targeting its **Well-Known Endpoint**
+- [x] Static build emits valid `/.well-known/agent-skills/index.json` (for **Local Skills**) and `/p/<pack-id>/.well-known/agent-skills/index.json` (for **Packs**) plus raw skill files compatible with `npx skills add`
+- [x] Static build emits `/skills.json` (excluding **Resources**) and `/llms.txt`
+- [x] Node pipeline tests validate the generated JSON/RFC 8615 schemas and `/llms.txt`, and Playwright tests verify `/packs` and `/p/<pack-id>` UI flows

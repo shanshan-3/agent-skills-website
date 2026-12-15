@@ -1,0 +1,39 @@
+const { test, expect } = require('@playwright/test');
+
+test('packs directory navigates to a pack page with install command', async ({ page }) => {
+  await page.goto('/packs');
+  await expect(page.getByRole('heading', { name: 'Packs' })).toBeVisible();
+  await page.getByRole('link', { name: /Mobile & Expo/ }).click();
+  await expect(page).toHaveURL(/\/p\/mobile-expo$/);
+  await expect(page.getByRole('heading', { name: 'Mobile & Expo' }), { timeout: 15000 }).toBeVisible();
+  await expect(page.getByText(/npx skills add .*\/p\/mobile-expo/)).toBeVisible();
+  await expect(page.getByRole('link', { name: 'animate-expo' })).toBeVisible();
+});
+
+test('well-known indexes are served in v0.2.0 shape', async ({ request }) => {
+  const root = await (await request.get('/.well-known/agent-skills/index.json')).json();
+  expect(root.$schema).toBe('https://schemas.agentskills.io/discovery/0.2.0/schema.json');
+  expect(root.skills.length).toBeGreaterThan(0);
+  for (const entry of root.skills) {
+    expect(entry.type).toBe('archive');
+    expect(entry.description.length).toBeLessThanOrEqual(1024);
+    expect(entry.digest).toMatch(/^sha256:[a-f0-9]{64}$/);
+    expect(entry.url).toMatch(/^artifacts\/.+\.tar\.gz$/);
+  }
+  const artifact = await request.get(`/.well-known/agent-skills/${root.skills[0].url}`);
+  expect(artifact.ok()).toBeTruthy();
+
+  const pack = await (await request.get('/p/mobile-expo/.well-known/agent-skills/index.json')).json();
+  expect(pack.skills.map((s) => s.name)).toContain('animate-expo');
+});
+
+test('skills.json and llms.txt are emitted', async ({ request }) => {
+  const skillsJson = await (await request.get('/skills.json')).json();
+  expect(skillsJson.skills.length).toBeGreaterThan(0);
+  expect(skillsJson.packs.map((p) => p.slug)).toContain('mobile-expo');
+  expect(skillsJson.resources).toBeUndefined();
+
+  const llms = await (await request.get('/llms.txt')).text();
+  expect(llms).toContain('## Packs');
+  expect(llms).toContain('/p/mobile-expo');
+});

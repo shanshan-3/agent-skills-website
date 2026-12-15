@@ -4,7 +4,8 @@
   "scripts": {
     "sync-skills": "node scripts/sync-skills.js",
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/generate-discovery.js && next build",
+    "generate-discovery": "node scripts/generate-discovery.js",
     "preview": "node scripts/serve-out.js",
     "test": "node --test",
     "test:e2e": "playwright test"

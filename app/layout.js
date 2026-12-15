@@ -19,6 +19,7 @@ export default function RootLayout({ children }) {
               shanshan-3 <span className="font-normal text-zinc-500 dark:text-zinc-500">/ agent-skills</span>
             </a>
             <nav className="flex items-center gap-4">
+              <a href="/packs" className="font-mono text-[12px] text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100">Packs</a>
               <a href="/topic" className="font-mono text-[12px] text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100">Topics</a>
               <ThemeToggle />
             </nav>

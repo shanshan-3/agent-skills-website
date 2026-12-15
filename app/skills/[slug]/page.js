@@ -8,7 +8,7 @@ import FileExplorer from '../../../components/FileExplorer';
 
 export const dynamicParams = false;
 
-const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://agent-skills-website.vercel.app').replace(/\/$/, '');
+import { SITE_URL } from '../../../lib/site';
 
 export function generateStaticParams() {
   return loadSkills().map((s) => ({ slug: s.slug }));

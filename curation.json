@@ -1,5 +1,166 @@
 {
   "skills": {},
-  "packs": [],
+  "packs": [
+    {
+      "slug": "ui-design-craft",
+      "title": "UI & Design Craft",
+      "description": "Interfaces, frontend craft, motion, and visual design skills.",
+      "topics": [
+        "UI & Design"
+      ],
+      "skills": [
+        "improve-codebase-architecture",
+        "codebase-design",
+        "prototype",
+        "grill-with-docs",
+        "grill-me",
+        "webapp-testing",
+        "frontend-design",
+        "design-taste-frontend",
+        "impeccable",
+        "pick-ui-library",
+        "mobile-native",
+        "find-animation-opportunities",
+        "apple-design",
+        "improve-animations",
+        "break-ui",
+        "emil-design-eng",
+        "animate-expo",
+        "api-design-principles",
+        "antislop-ui",
+        "antislop-layoutmobile",
+        "gemini-frontend-design",
+        "ip-as-logo",
+        "appllama-app-design-skill",
+        "motion-design",
+        "html-prototype",
+        "html-wireframe",
+        "react-navigation",
+        "skill-creator",
+        "readme-gen",
+        "design",
+        "design-system",
+        "supabase-postgres-best-practices",
+        "ui-styling",
+        "ui-ux-audit",
+        "ui-ux-pro-max"
+      ]
+    },
+    {
+      "slug": "mobile-expo",
+      "title": "Mobile & Expo",
+      "description": "React Native, Expo, and mobile app development skills.",
+      "topics": [
+        "Mobile & Expo"
+      ],
+      "skills": [
+        "impeccable",
+        "mobile-native",
+        "animate-expo",
+        "antislop-layoutmobile",
+        "appllama-app-design-skill",
+        "react-navigation",
+        "react-native-best-practices"
+      ]
+    },
+    {
+      "slug": "security-audits",
+      "title": "Security & Audits",
+      "description": "Security review, hardening, and audit skills.",
+      "topics": [
+        "Security & Audits"
+      ],
+      "skills": [
+        "impeccable",
+        "improve-animations",
+        "performance",
+        "owasp-security",
+        "skill-creator",
+        "readme-gen",
+        "security-best-practices",
+        "supabase-postgres-best-practices",
+        "ui-ux-audit",
+        "website-audit"
+      ]
+    },
+    {
+      "slug": "engineering-workflow",
+      "title": "Engineering Workflow",
+      "description": "Day-to-day engineering workflow: specs, tickets, testing, debugging, and code review.",
+      "topics": [
+        "Engineering Workflow"
+      ],
+      "skills": [
+        "to-tickets",
+        "implement-spec",
+        "wizard",
+        "wayfinder",
+        "setup-matt-pocock-skills",
+        "research",
+        "domain-modeling",
+        "improve-codebase-architecture",
+        "grilling",
+        "codebase-design",
+        "code-review",
+        "retro",
+        "wait-what",
+        "triage",
+        "tdd",
+        "implement",
+        "handoff",
+        "diagnosing-bugs",
+        "ask-matt",
+        "setup-ts-deep-modules",
+        "setup-pre-commit",
+        "scaffold-exercises",
+        "migrate-to-shoehorn",
+        "loop-me",
+        "to-spec",
+        "to-questionnaire",
+        "prototype",
+        "grill-with-docs",
+        "grill-me",
+        "webapp-testing",
+        "i-have-adhd",
+        "find-animation-opportunities",
+        "improve-animations",
+        "find-skills",
+        "antislop-human",
+        "antislop",
+        "antislop-code",
+        "appllama-app-design-skill",
+        "html-prototype",
+        "react-native-best-practices",
+        "skill-creator",
+        "readme-gen",
+        "design-system",
+        "security-best-practices",
+        "website-audit"
+      ]
+    },
+    {
+      "slug": "writing-copy",
+      "title": "Writing & Copy",
+      "description": "Writing, editing, and documentation skills.",
+      "topics": [
+        "Writing & Copy"
+      ],
+      "skills": [
+        "domain-modeling",
+        "teach",
+        "writing-shape",
+        "writing-fragments",
+        "writing-beats",
+        "writing-for-agents",
+        "karpathy-guidelines",
+        "caveman-compress",
+        "caveman",
+        "humanizer",
+        "antislop-copywriting",
+        "readme-gen",
+        "supabase-postgres-best-practices"
+      ]
+    }
+  ],
   "resources": {}
 }
