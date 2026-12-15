@@ -34,19 +34,38 @@ function tarHeader(name, mode, size) {
   return header;
 }
 
+class MissingSkillMdError extends Error {
+  constructor(slug) {
+    super(`Missing SKILL.md in stored contents for skill "${slug}"`);
+    this.name = 'MissingSkillMdError';
+    this.code = 'MISSING_SKILL_MD';
+  }
+}
+
+class MissingBinaryFileError extends Error {
+  constructor(slug, rel, file) {
+    super(`Missing binary file "${rel}" for skill "${slug}" at ${file}`);
+    this.name = 'MissingBinaryFileError';
+    this.code = 'MISSING_BINARY_FILE';
+  }
+}
+
 function buildSkillArchive(skill, skillFilesDir) {
   const byPath = new Map();
   for (const [rel, content] of Object.entries(skill.fileContents || {})) {
     byPath.set(rel, Buffer.from(content, 'utf8'));
   }
-  if (skillFilesDir) {
-    for (const rel of skill.files || []) {
-      if (byPath.has(rel)) continue;
-      const file = path.join(skillFilesDir, skill.slug, ...rel.split('/'));
-      if (fs.existsSync(file)) byPath.set(rel, fs.readFileSync(file));
+  for (const rel of skill.files || []) {
+    if (byPath.has(rel)) continue;
+    const file = skillFilesDir ? path.join(skillFilesDir, skill.slug, ...rel.split('/')) : null;
+    if (!file || !fs.existsSync(file)) {
+      if (rel === 'SKILL.md') throw new MissingSkillMdError(skill.slug);
+      throw new MissingBinaryFileError(skill.slug, rel, file || `${skill.slug}/${rel}`);
     }
+    byPath.set(rel, fs.readFileSync(file));
   }
-  byPath.set('SKILL.md', Buffer.from(skill.fileContents?.['SKILL.md'] ?? skill.raw ?? '', 'utf8'));
+  const skillMd = byPath.get('SKILL.md');
+  if (!skillMd || skillMd.length === 0) throw new MissingSkillMdError(skill.slug);
   const files = [...byPath.entries()]
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([p, body]) => ({ path: p, body, mode: p.startsWith('scripts/') ? 0o755 : 0o644 }));
@@ -67,16 +86,15 @@ function entryName(skill) {
   return skill.slug;
 }
 
-function writeIndex(scopeDir, skills, skillFilesDir) {
-  const artifactsDir = path.join(scopeDir, 'artifacts');
-  fs.mkdirSync(artifactsDir, { recursive: true });
+function prepareIndex(skills, skillFilesDir) {
   const entries = [];
+  const artifacts = [];
   for (const skill of skills) {
     const name = entryName(skill);
     if (!NAME_RE.test(name)) continue;
     const artifact = buildSkillArchive(skill, skillFilesDir);
     const file = `${name}.tar.gz`;
-    fs.writeFileSync(path.join(artifactsDir, file), artifact);
+    artifacts.push({ file, artifact });
     entries.push({
       name,
       type: 'archive',
@@ -85,9 +103,17 @@ function writeIndex(scopeDir, skills, skillFilesDir) {
       digest: `sha256:${crypto.createHash('sha256').update(artifact).digest('hex')}`,
     });
   }
-  const index = { $schema: DISCOVERY_SCHEMA_V2, skills: entries };
-  fs.writeFileSync(path.join(scopeDir, 'index.json'), JSON.stringify(index, null, 2) + '\n');
-  return index;
+  return { index: { $schema: DISCOVERY_SCHEMA_V2, skills: entries }, artifacts };
+}
+
+function writeIndex(scopeDir, prepared) {
+  const artifactsDir = path.join(scopeDir, 'artifacts');
+  fs.mkdirSync(artifactsDir, { recursive: true });
+  for (const { file, artifact } of prepared.artifacts) {
+    fs.writeFileSync(path.join(artifactsDir, file), artifact);
+  }
+  fs.writeFileSync(path.join(scopeDir, 'index.json'), JSON.stringify(prepared.index, null, 2) + '\n');
+  return prepared.index;
 }
 
 function generateDiscovery({ catalogPath, curationPath, outDir, resources = [], skillFilesDir }) {
@@ -101,12 +127,21 @@ function generateDiscovery({ catalogPath, curationPath, outDir, resources = [], 
     .filter((p) => p.slug && p.skills.length);
 
   const localSkills = skills.filter((s) => !s.sourceRepo);
-  const rootIndex = writeIndex(path.join(outDir, '.well-known/agent-skills'), localSkills, filesDir);
-  for (const skill of localSkills) {
-    writeIndex(path.join(outDir, 's', skill.slug, '.well-known/agent-skills'), [skill], filesDir);
+  // Prepare every archive before touching the tree, so a failed
+  // regeneration leaves the previous tree intact.
+  const rootPrepared = prepareIndex(localSkills, filesDir);
+  const skillPrepared = localSkills.map((skill) => [skill, prepareIndex([skill], filesDir)]);
+  const packPrepared = packs.map((pack) => [pack, prepareIndex(pack.skills, filesDir)]);
+  // Only these trees are regenerated here; wiping them prunes stale scopes.
+  for (const tree of ['.well-known', 's', 'p']) {
+    fs.rmSync(path.join(outDir, tree), { recursive: true, force: true });
   }
-  for (const pack of packs) {
-    writeIndex(path.join(outDir, 'p', pack.slug, '.well-known/agent-skills'), pack.skills, filesDir);
+  const rootIndex = writeIndex(path.join(outDir, '.well-known/agent-skills'), rootPrepared);
+  for (const [skill, prepared] of skillPrepared) {
+    writeIndex(path.join(outDir, 's', skill.slug, '.well-known/agent-skills'), prepared);
+  }
+  for (const [pack, prepared] of packPrepared) {
+    writeIndex(path.join(outDir, 'p', pack.slug, '.well-known/agent-skills'), prepared);
   }
 
   const skillsJson = {
@@ -182,4 +217,4 @@ if (require.main === module) {
   main().catch((err) => { console.error(err); process.exit(1); });
 }
 
-module.exports = { generateDiscovery, buildSkillArchive };
+module.exports = { generateDiscovery, buildSkillArchive, MissingSkillMdError, MissingBinaryFileError };

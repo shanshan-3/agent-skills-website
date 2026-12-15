@@ -9,8 +9,14 @@ function skillMd(name, description, extra = '') {
   return `---\nname: ${name}\ndescription: ${description}\n${extra}---\n\n# ${name}\nBody.\n`;
 }
 
+const fixtureRoots = [];
+process.on('exit', () => {
+  for (const r of fixtureRoots) fs.rmSync(r, { recursive: true, force: true });
+});
+
 function fixture() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'skills-fixture-'));
+  fixtureRoots.push(root);
   const skillsRoot = path.join(root, 'skills');
   const put = (slug, files) => {
     for (const [rel, body] of Object.entries(files)) {
@@ -153,6 +159,66 @@ test('sync stores binary files on disk under skill-files and oversized text in f
   assert.ok(stored.equals(pngBytes), 'binary round-trips byte-for-byte on disk');
   assert.equal(alpha.fileContents['references/big.md'].length, 300 * 1024);
   assert.equal(Object.keys(alpha.fileContents).length + 1, alpha.files.length, 'every listed file has text contents or a binary on disk');
+});
+
+test('sync stores a binary with no NUL in its first 8000 bytes byte-for-byte on disk', async () => {
+  const f = fixture();
+  const lateBytes = Buffer.concat([Buffer.alloc(9000, 0x61), Buffer.from([0xff, 0xfe, 0x00, 0x80])]);
+  const latePath = path.join(f.skillsRoot, 'alpha', 'assets', 'late.bin');
+  fs.mkdirSync(path.dirname(latePath), { recursive: true });
+  fs.writeFileSync(latePath, lateBytes);
+  const unicodePath = path.join(f.skillsRoot, 'alpha', 'references', 'unicode.md');
+  fs.writeFileSync(unicodePath, 'héllo 🌍\n');
+  const catalog = await syncSkills({
+    skillsRoot: f.skillsRoot,
+    lockfilePath: f.lockfilePath,
+    curationPath: f.curationPath,
+    outPath: path.join(f.root, 'data', 'catalog.json'),
+    skillFilesDir: path.join(f.root, 'data', 'skill-files'),
+    fetchStars: async () => null,
+  });
+  const alpha = catalog.skills.find((s) => s.slug === 'alpha');
+  assert.equal(alpha.fileContents['assets/late.bin'], undefined, 'invalid UTF-8 is not decoded into text contents');
+  assert.ok(fs.readFileSync(path.join(f.root, 'data/skill-files/alpha/assets/late.bin')).equals(lateBytes), 'late binary round-trips byte-for-byte');
+  assert.equal(alpha.fileContents['references/unicode.md'], 'héllo 🌍\n', 'valid UTF-8 still classifies as text');
+});
+
+test('sync stores binaries under the derived skill-files dir when none is configured', async () => {
+  const f = fixture();
+  const pngBytes = Buffer.from([0x89, 0x50, 0x00, 0xff]);
+  const pngPath = path.join(f.skillsRoot, 'alpha', 'assets', 'img.png');
+  fs.mkdirSync(path.dirname(pngPath), { recursive: true });
+  fs.writeFileSync(pngPath, pngBytes);
+  const catalog = await syncSkills({
+    skillsRoot: f.skillsRoot,
+    lockfilePath: f.lockfilePath,
+    curationPath: f.curationPath,
+    outPath: path.join(f.root, 'data', 'catalog.json'),
+    fetchStars: async () => null,
+  });
+  const alpha = catalog.skills.find((s) => s.slug === 'alpha');
+  assert.equal(alpha.fileContents['assets/img.png'], undefined);
+  assert.ok(fs.readFileSync(path.join(f.root, 'data/skill-files/alpha/assets/img.png')).equals(pngBytes), 'derived default from outPath stores the binary');
+});
+
+test('sync never discards binaries when neither skill-files dir nor outPath is configured', async () => {
+  const f = fixture();
+  const pngBytes = Buffer.from([0x89, 0x50, 0x00, 0xff]);
+  const pngPath = path.join(f.skillsRoot, 'alpha', 'assets', 'img.png');
+  fs.mkdirSync(path.dirname(pngPath), { recursive: true });
+  fs.writeFileSync(pngPath, pngBytes);
+  const catalog = await syncSkills({
+    skillsRoot: f.skillsRoot,
+    lockfilePath: f.lockfilePath,
+    curationPath: f.curationPath,
+    fetchStars: async () => null,
+  });
+  const alpha = catalog.skills.find((s) => s.slug === 'alpha');
+  assert.equal(alpha.fileContents['assets/img.png'], undefined);
+  assert.ok(
+    fs.readFileSync(path.join(path.dirname(f.skillsRoot), 'skill-files', 'alpha', 'assets', 'img.png')).equals(pngBytes),
+    'derived default beside skillsRoot stores the binary',
+  );
 });
 
 test('classifyTopics classifies mobile and UI skills from slug and description', () => {

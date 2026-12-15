@@ -9,15 +9,25 @@ const { generateDiscovery } = require('../scripts/generate-discovery');
 
 const SCHEMA = 'https://schemas.agentskills.io/discovery/0.2.0/schema.json';
 
+const fixtureRoots = [];
+process.on('exit', () => {
+  for (const r of fixtureRoots) fs.rmSync(r, { recursive: true, force: true });
+});
+
 function fixture() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'discovery-fixture-'));
-  const skill = (over) => ({
-    slug: 'alpha', name: 'alpha', description: 'Alpha desc', sourceRepo: null,
-    raw: '---\nname: alpha\ndescription: Alpha desc\n---\n# Alpha\n',
-    body: '# Alpha\n', topics: ['Engineering'], featured: false, hasScripts: true,
-    files: ['SKILL.md', 'references/guide.md', 'scripts/run.js'], fileContents: {}, fileBlobs: {},
-    ...over,
-  });
+  fixtureRoots.push(root);
+  const skill = (over = {}) => {
+    const raw = over.raw ?? '---\nname: alpha\ndescription: Alpha desc\n---\n# Alpha\n';
+    return {
+      slug: 'alpha', name: 'alpha', description: 'Alpha desc', sourceRepo: null,
+      raw,
+      body: '# Alpha\n', topics: ['Engineering'], featured: false, hasScripts: true,
+      files: ['SKILL.md', 'references/guide.md', 'scripts/run.js'],
+      ...over,
+      fileContents: { 'SKILL.md': raw, ...(over.fileContents || {}) },
+    };
+  };
   const catalog = {
     generatedAt: '2026-01-01T00:00:00Z',
     topics: [{ slug: 'engineering', title: 'Engineering', count: 3 }],
@@ -62,6 +72,12 @@ function tarNames(bytes) {
     off += 512 + Math.ceil(size / 512) * 512;
   }
   return { names, text: buf.toString('utf8'), buf };
+}
+
+function rewriteJson(file, mutate) {
+  const value = JSON.parse(fs.readFileSync(file, 'utf8'));
+  mutate(value);
+  fs.writeFileSync(file, JSON.stringify(value));
 }
 
 test('root well-known index contains only Local Skills in v0.2.0 shape with valid digests', () => {
@@ -132,6 +148,87 @@ test('emits resources.json and llms.txt Resources section without polluting skil
   assert.ok(llms.includes('https://developer.mozilla.org/'));
   const rootIndex = JSON.parse(fs.readFileSync(path.join(f.outDir, '.well-known/agent-skills/index.json'), 'utf8'));
   assert.ok(!rootIndex.skills.some((s) => s.name === 'MDN'), 'well-known stays pure');
+});
+
+test('generation fails with a named error when SKILL.md is missing from stored contents', () => {
+  const f = fixture();
+  rewriteJson(f.catalogPath, (catalog) => { delete catalog.skills[0].fileContents['SKILL.md']; });
+  assert.throws(
+    () => generateDiscovery({ catalogPath: f.catalogPath, curationPath: f.curationPath, outDir: f.outDir }),
+    (err) => err.name === 'MissingSkillMdError' && /alpha/.test(err.message) && /SKILL\.md/.test(err.message),
+    'raw fallback and empty substitution are not acceptable',
+  );
+});
+
+test('generation fails with a named error when stored SKILL.md is empty', () => {
+  const f = fixture();
+  rewriteJson(f.catalogPath, (catalog) => { catalog.skills[0].fileContents['SKILL.md'] = ''; });
+  assert.throws(
+    () => generateDiscovery({ catalogPath: f.catalogPath, curationPath: f.curationPath, outDir: f.outDir }),
+    (err) => err.name === 'MissingSkillMdError',
+  );
+});
+
+test('generation fails with a named error when a listed binary is absent from the files directory', () => {
+  const f = fixture();
+  rewriteJson(f.catalogPath, (catalog) => { catalog.skills[0].files.push('assets/missing.png'); });
+  assert.throws(
+    () => generateDiscovery({ catalogPath: f.catalogPath, curationPath: f.curationPath, outDir: f.outDir }),
+    (err) => err.name === 'MissingBinaryFileError' && /alpha/.test(err.message) && /assets\/missing\.png/.test(err.message),
+  );
+});
+
+test('archive sources SKILL.md from stored contents, not raw', () => {
+  const f = fixture();
+  rewriteJson(f.catalogPath, (catalog) => {
+    catalog.skills[0].fileContents['SKILL.md'] = '# Stored Alpha\n';
+    catalog.skills[0].raw = '# Raw Alpha\n';
+  });
+  generateDiscovery({ catalogPath: f.catalogPath, curationPath: f.curationPath, outDir: f.outDir });
+  const artifact = fs.readFileSync(path.join(f.outDir, '.well-known/agent-skills/artifacts/alpha.tar.gz'));
+  const { text } = tarNames(artifact);
+  assert.ok(text.includes('# Stored Alpha'), 'stored SKILL.md is archived');
+  assert.ok(!text.includes('# Raw Alpha'), 'raw is not substituted');
+});
+
+test('regeneration prunes stale Pack and Local Skill scopes', () => {
+  const f = fixture();
+  generateDiscovery({ catalogPath: f.catalogPath, curationPath: f.curationPath, outDir: f.outDir });
+  assert.ok(fs.existsSync(path.join(f.outDir, 'p/pkg/.well-known/agent-skills/index.json')));
+  assert.ok(fs.existsSync(path.join(f.outDir, 's/gamma/.well-known/agent-skills/index.json')));
+  rewriteJson(f.catalogPath, (catalog) => { catalog.skills = catalog.skills.filter((s) => s.slug !== 'gamma'); });
+  rewriteJson(f.curationPath, (curation) => { curation.packs = []; });
+  generateDiscovery({ catalogPath: f.catalogPath, curationPath: f.curationPath, outDir: f.outDir });
+  assert.equal(fs.existsSync(path.join(f.outDir, 'p/pkg')), false, 'removed Pack scope is pruned');
+  assert.equal(fs.existsSync(path.join(f.outDir, 's/gamma')), false, 'removed Local Skill scope is pruned');
+  assert.equal(fs.existsSync(path.join(f.outDir, '.well-known/agent-skills/artifacts/gamma.tar.gz')), false, 'removed Local Skill artifact is pruned');
+  assert.ok(fs.existsSync(path.join(f.outDir, 's/alpha/.well-known/agent-skills/index.json')), 'current scopes remain');
+  const rootIndex = JSON.parse(fs.readFileSync(path.join(f.outDir, '.well-known/agent-skills/index.json'), 'utf8'));
+  assert.deepEqual(rootIndex.skills.map((s) => s.name), ['alpha']);
+});
+
+test('archive includes a SKILL.md stored as binary bytes on disk', () => {
+  const f = fixture();
+  rewriteJson(f.catalogPath, (catalog) => { delete catalog.skills[0].fileContents['SKILL.md']; });
+  const bomBytes = Buffer.concat([Buffer.from([0xef, 0xbb, 0xbf]), Buffer.from('# Bom Alpha\n', 'utf8')]);
+  const diskPath = path.join(f.root, 'skill-files', 'alpha', 'SKILL.md');
+  fs.mkdirSync(path.dirname(diskPath), { recursive: true });
+  fs.writeFileSync(diskPath, bomBytes);
+  generateDiscovery({ catalogPath: f.catalogPath, curationPath: f.curationPath, outDir: f.outDir });
+  const artifact = fs.readFileSync(path.join(f.outDir, '.well-known/agent-skills/artifacts/alpha.tar.gz'));
+  const { names, buf } = tarNames(artifact);
+  assert.ok(names.includes('SKILL.md'));
+  assert.ok(buf.includes(bomBytes), 'disk-stored SKILL.md bytes are archived byte-for-byte, not emptied');
+});
+
+test('failed regeneration leaves the previous generated tree intact', () => {
+  const f = fixture();
+  generateDiscovery({ catalogPath: f.catalogPath, curationPath: f.curationPath, outDir: f.outDir });
+  rewriteJson(f.catalogPath, (catalog) => { delete catalog.skills[0].fileContents['SKILL.md']; });
+  assert.throws(() => generateDiscovery({ catalogPath: f.catalogPath, curationPath: f.curationPath, outDir: f.outDir }));
+  assert.ok(fs.existsSync(path.join(f.outDir, '.well-known/agent-skills/index.json')), 'previous root index survives');
+  assert.ok(fs.existsSync(path.join(f.outDir, 's/alpha/.well-known/agent-skills/index.json')), 'previous per-skill scope survives');
+  assert.ok(fs.existsSync(path.join(f.outDir, 'p/pkg/.well-known/agent-skills/index.json')), 'previous Pack scope survives');
 });
 
 test('skills.json excludes resources and llms.txt summarizes skills and packs', () => {

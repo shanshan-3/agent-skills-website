@@ -60,6 +60,15 @@ function listFiles(dir, base = dir, out = []) {
   return out.sort();
 }
 
+function decodeTextBytes(bytes) {
+  try {
+    const text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+    return Buffer.from(text, 'utf8').equals(bytes) ? text : null;
+  } catch {
+    return null;
+  }
+}
+
 function cleanRepo(value) {
   if (!value || typeof value !== 'string') return null;
   const repo = value.replace(/\.git$/, '').replace(/^https?:\/\/github\.com\//, '');
@@ -91,7 +100,10 @@ async function syncSkills({
     ? JSON.parse(fs.readFileSync(curationPath, 'utf8'))
     : { skills: {} };
   const overrides = curation.skills || {};
-  const filesRoot = skillFilesDir || (outPath ? path.join(path.dirname(outPath), 'skill-files') : null);
+  // Always derived when not configured, so binaries are never discarded.
+  // No-outPath mode anchors beside skillsRoot; generation callers pass skillFilesDir explicitly there.
+  const filesRoot = skillFilesDir
+    || (outPath ? path.join(path.dirname(outPath), 'skill-files') : path.join(path.dirname(skillsRoot), 'skill-files'));
 
   const dirs = fs.readdirSync(skillsRoot, { withFileTypes: true })
     .filter((d) => d.isDirectory())
@@ -126,17 +138,16 @@ async function syncSkills({
     const binaries = [];
     for (const rel of files) {
       const bytes = fs.readFileSync(path.join(dir, ...rel.split('/')));
-      if (bytes.subarray(0, 8000).includes(0)) binaries.push([rel, bytes]);
-      else fileContents[rel] = bytes.toString('utf8');
+      const text = decodeTextBytes(bytes);
+      if (text !== null) fileContents[rel] = text;
+      else binaries.push([rel, bytes]);
     }
-    if (filesRoot) {
-      const slugDir = path.join(filesRoot, slug);
-      fs.rmSync(slugDir, { recursive: true, force: true });
-      for (const [rel, bytes] of binaries) {
-        const dest = path.join(slugDir, ...rel.split('/'));
-        fs.mkdirSync(path.dirname(dest), { recursive: true });
-        fs.writeFileSync(dest, bytes);
-      }
+    const slugDir = path.join(filesRoot, slug);
+    fs.rmSync(slugDir, { recursive: true, force: true });
+    for (const [rel, bytes] of binaries) {
+      const dest = path.join(slugDir, ...rel.split('/'));
+      fs.mkdirSync(path.dirname(dest), { recursive: true });
+      fs.writeFileSync(dest, bytes);
     }
     skills.push({
       slug,
@@ -159,7 +170,7 @@ async function syncSkills({
     });
   }
 
-  if (filesRoot && fs.existsSync(filesRoot)) {
+  if (fs.existsSync(filesRoot)) {
     for (const entry of fs.readdirSync(filesRoot)) {
       if (!dirs.includes(entry)) fs.rmSync(path.join(filesRoot, entry), { recursive: true, force: true });
     }

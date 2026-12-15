@@ -46,8 +46,15 @@ const JSON_BOOKMARKS = JSON.stringify({
   },
 });
 
+const fixtureRoots = [];
+process.on('exit', () => {
+  for (const r of fixtureRoots) fs.rmSync(r, { recursive: true, force: true });
+});
+
 function fixtureDir() {
-  return fs.mkdtempSync(path.join(os.tmpdir(), 'bookmarks-fixture-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'bookmarks-fixture-'));
+  fixtureRoots.push(root);
+  return root;
 }
 
 function writeCuration(dir, resources = {}, extra = {}) {
