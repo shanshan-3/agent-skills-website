@@ -6,9 +6,9 @@
 
 **Status:** ready-for-agent
 
-- [ ] `import-bookmarks` accepts both Chrome exported `.html` and Chrome `Bookmarks` JSON fixtures
-- [ ] Private/local URLs (`localhost`, `127.0.0.1`, `file://`, private folders) and non-developer sites (e.g., `spotify.com`) are excluded automatically, and ambiguous URLs are quarantined into a review report instead of published
-- [ ] Accepted developer **Resources** are classified into **Topics** with **Curation Manifest** overrides and notes preserved
-- [ ] `/resources` renders searchable, **Topic**-filterable **Resources**, and `/topic/<slug>` pages cross-link matching **Resources**
-- [ ] `/resources.json` and the **Resources** section of `/llms.txt` are generated while `/skills.json` and `/.well-known/agent-skills/` remain pure **Skill**/**Pack** outputs
-- [ ] Node pipeline tests and Playwright browser tests verify dev-only filtering, classification, `/resources` UI, and pure separation from **Skills**
+- [x] `import-bookmarks` accepts both Chrome exported `.html` and Chrome `Bookmarks` JSON fixtures
+- [x] Private/local URLs (`localhost`, `127.0.0.1`, `file://`, private folders) and non-developer sites (e.g., `spotify.com`) are excluded automatically, and ambiguous URLs are quarantined into a review report instead of published
+- [x] Accepted developer **Resources** are classified into **Topics** with **Curation Manifest** overrides and notes preserved
+- [x] `/resources` renders searchable, **Topic**-filterable **Resources**, and `/topic/<slug>` pages cross-link matching **Resources**
+- [x] `/resources.json` and the **Resources** section of `/llms.txt` are generated while `/skills.json` and `/.well-known/agent-skills/` remain pure **Skill**/**Pack** outputs
+- [x] Node pipeline tests and Playwright browser tests verify dev-only filtering, classification, `/resources` UI, and pure separation from **Skills**

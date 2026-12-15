@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getTopic, topicGroups } from '../../../lib/catalog';
+import { getResourcesByTopic, getTopic, topicGroups } from '../../../lib/catalog';
 import SkillList from '../../../components/SkillList';
 
 export const dynamicParams = false;
@@ -30,6 +30,29 @@ export default async function TopicPage({ params }) {
         {topic.skills.length} {topic.skills.length === 1 ? 'skill' : 'skills'}
       </p>
       <SkillList skills={topic.skills} />
+
+      <TopicResources title={topic.title} />
     </>
+  );
+}
+
+function TopicResources({ title }) {
+  const resources = getResourcesByTopic(title);
+  if (!resources.length) return null;
+  return (
+    <section className="mt-8">
+      <h2 className="mb-3 font-mono text-[11px] uppercase tracking-wide text-zinc-500">Resources</h2>
+      <ul className="divide-y divide-zinc-200 rounded-lg border border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
+        {resources.map((r) => (
+          <li key={r.id} className="px-4 py-3">
+            <a href={r.url} target="_blank" rel="noreferrer" className="font-mono text-sm font-semibold hover:underline">
+              {r.title}
+            </a>
+            <span className="ml-3 font-mono text-[11px] text-zinc-500">{r.domain}</span>
+            {r.note && <p className="mt-0.5 text-[13px] text-zinc-600 dark:text-zinc-400">{r.note}</p>}
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

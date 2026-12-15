@@ -7,4 +7,7 @@ playwright-report/
 public/.well-known/
 public/p/
 public/skills.json
+public/resources.json
 public/llms.txt
+# local bookmark review report from import-bookmarks
+bookmarks-quarantine.json

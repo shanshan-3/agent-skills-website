@@ -95,6 +95,24 @@ test('pack well-known index contains exactly the pack members in order', () => {
   assert.deepEqual(index.skills.map((s) => s.name), ['alpha', 'beta']);
 });
 
+test('emits resources.json and llms.txt Resources section without polluting skills.json', () => {
+  const f = fixture();
+  const resources = [
+    { id: 'developer-mdn', title: 'MDN', url: 'https://developer.mozilla.org/', domain: 'developer.mozilla.org', topics: ['Web & Performance'], note: '', featured: false },
+  ];
+  generateDiscovery({ catalogPath: f.catalogPath, curationPath: f.curationPath, outDir: f.outDir, resources });
+  const resourcesJson = JSON.parse(fs.readFileSync(path.join(f.outDir, 'resources.json'), 'utf8'));
+  assert.equal(resourcesJson.resources.length, 1);
+  assert.equal(resourcesJson.resources[0].title, 'MDN');
+  const skillsJson = JSON.parse(fs.readFileSync(path.join(f.outDir, 'skills.json'), 'utf8'));
+  assert.equal(skillsJson.resources, undefined);
+  const llms = fs.readFileSync(path.join(f.outDir, 'llms.txt'), 'utf8');
+  assert.ok(llms.includes('## Resources'));
+  assert.ok(llms.includes('https://developer.mozilla.org/'));
+  const rootIndex = JSON.parse(fs.readFileSync(path.join(f.outDir, '.well-known/agent-skills/index.json'), 'utf8'));
+  assert.ok(!rootIndex.skills.some((s) => s.name === 'MDN'), 'well-known stays pure');
+});
+
 test('skills.json excludes resources and llms.txt summarizes skills and packs', () => {
   const f = fixture();
   generateDiscovery({ catalogPath: f.catalogPath, curationPath: f.curationPath, outDir: f.outDir });

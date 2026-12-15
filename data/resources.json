@@ -1,0 +1,43 @@
+{
+  "generatedAt": "2026-12-15T00:00:00.000Z",
+  "resources": [
+    {
+      "id": "developer-mozilla-org-mdn-web-docs",
+      "title": "MDN Web Docs",
+      "url": "https://developer.mozilla.org/",
+      "domain": "developer.mozilla.org",
+      "topics": [
+        "Web & Performance",
+        "Engineering Workflow"
+      ],
+      "note": "",
+      "featured": false,
+      "folder": []
+    },
+    {
+      "id": "react-dev-react-docs",
+      "title": "React Docs",
+      "url": "https://react.dev/",
+      "domain": "react.dev",
+      "topics": [
+        "UI & Design",
+        "Engineering Workflow"
+      ],
+      "note": "",
+      "featured": false,
+      "folder": []
+    },
+    {
+      "id": "nodejs-org-node-js-docs",
+      "title": "Node.js Docs",
+      "url": "https://nodejs.org/docs/",
+      "domain": "nodejs.org",
+      "topics": [
+        "Engineering Workflow"
+      ],
+      "note": "",
+      "featured": false,
+      "folder": []
+    }
+  ]
+}

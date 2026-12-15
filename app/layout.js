@@ -21,6 +21,7 @@ export default function RootLayout({ children }) {
             <nav className="flex items-center gap-4">
               <a href="/packs" className="font-mono text-[12px] text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100">Packs</a>
               <a href="/topic" className="font-mono text-[12px] text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100">Topics</a>
+              <a href="/resources" className="font-mono text-[12px] text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100">Resources</a>
               <ThemeToggle />
             </nav>
           </div>

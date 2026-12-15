@@ -83,7 +83,7 @@ function writeIndex(scopeDir, skills) {
   return index;
 }
 
-function generateDiscovery({ catalogPath, curationPath, outDir }) {
+function generateDiscovery({ catalogPath, curationPath, outDir, resources = [] }) {
   const catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
   const curation = JSON.parse(fs.readFileSync(curationPath, 'utf8'));
   const skills = catalog.skills || [];
@@ -123,6 +123,7 @@ function generateDiscovery({ catalogPath, curationPath, outDir }) {
   };
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(path.join(outDir, 'skills.json'), JSON.stringify(skillsJson, null, 2) + '\n');
+  fs.writeFileSync(path.join(outDir, 'resources.json'), JSON.stringify({ resources }, null, 2) + '\n');
 
   const short = (text, n = 200) => String(text || '').replace(/\s+/g, ' ').slice(0, n);
   const lines = [
@@ -138,6 +139,12 @@ function generateDiscovery({ catalogPath, curationPath, outDir }) {
     '',
     ...packs.map((p) => `- ${p.title} (/p/${p.slug}): ${short(p.description)} Includes: ${p.skills.map((s) => s.slug).join(', ')}`),
     '',
+    '## Resources',
+    '',
+    ...(resources.length
+      ? resources.map((r) => `- ${r.title} (${r.domain}): ${r.url}${r.note ? ` — ${short(r.note, 120)}` : ''}`)
+      : ['_No resources imported yet._']),
+    '',
   ];
   fs.writeFileSync(path.join(outDir, 'llms.txt'), lines.join('\n'));
 
@@ -146,10 +153,15 @@ function generateDiscovery({ catalogPath, curationPath, outDir }) {
 
 async function main() {
   const root = path.join(__dirname, '..');
+  const resourcesPath = path.join(root, 'data', 'resources.json');
+  const resources = fs.existsSync(resourcesPath)
+    ? JSON.parse(fs.readFileSync(resourcesPath, 'utf8')).resources || []
+    : [];
   const summary = generateDiscovery({
     catalogPath: path.join(root, 'data', 'catalog.json'),
     curationPath: path.join(root, 'curation.json'),
     outDir: path.join(root, 'public'),
+    resources,
   });
   console.log(
     `discovery: ${summary.skillCount} skills, ${summary.rootIndex.skills.length} local index entries, packs: ${summary.packs.join(', ') || '(none)'}`,
