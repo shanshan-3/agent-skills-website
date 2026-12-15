@@ -36,6 +36,22 @@ test('well-known indexes are served in v0.2.0 shape', async ({ request }) => {
   expect(pack.skills.map((s) => s.name)).toContain('animate-expo');
 });
 
+test('off-domain skills are pruned from UI & Design Craft and Security & Audits packs', async ({ request }) => {
+  const ui = await (await request.get('/p/ui-design-craft/.well-known/agent-skills/index.json')).json();
+  const uiNames = ui.skills.map((s) => s.name);
+  for (const pruned of ['improve-codebase-architecture', 'grill-me', 'supabase-postgres-best-practices']) {
+    expect(uiNames).not.toContain(pruned);
+  }
+  expect(uiNames).toContain('impeccable');
+
+  const security = await (await request.get('/p/security-audits/.well-known/agent-skills/index.json')).json();
+  const securityNames = security.skills.map((s) => s.name);
+  for (const pruned of ['impeccable', 'improve-animations', 'readme-gen']) {
+    expect(securityNames).not.toContain(pruned);
+  }
+  expect(securityNames).toContain('owasp-security');
+});
+
 test('per-skill scoped well-known index resolves for local skills', async ({ request }) => {
   const index = await (await request.get('/s/design/.well-known/agent-skills/index.json')).json();
   expect(index.skills.map((s) => s.name)).toEqual(['design']);

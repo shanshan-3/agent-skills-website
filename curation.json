@@ -9,11 +9,9 @@
         "UI & Design"
       ],
       "skills": [
-        "improve-codebase-architecture",
         "codebase-design",
         "prototype",
         "grill-with-docs",
-        "grill-me",
         "webapp-testing",
         "frontend-design",
         "design-taste-frontend",
@@ -40,7 +38,6 @@
         "readme-gen",
         "design",
         "design-system",
-        "supabase-postgres-best-practices",
         "ui-styling",
         "ui-ux-audit",
         "ui-ux-pro-max"
@@ -71,12 +68,9 @@
         "Security & Audits"
       ],
       "skills": [
-        "impeccable",
-        "improve-animations",
         "performance",
         "owasp-security",
         "skill-creator",
-        "readme-gen",
         "security-best-practices",
         "supabase-postgres-best-practices",
         "ui-ux-audit",
@@ -173,13 +167,22 @@
       "approved": true
     },
     "https://cleverhumanizer.ai/": {
-      "approved": true
+      "approved": true,
+      "topics": [
+        "Writing & Copy"
+      ]
     },
     "https://quillbot.com/": {
-      "approved": true
+      "approved": true,
+      "topics": [
+        "Writing & Copy"
+      ]
     },
     "https://www.perplexity.ai/": {
-      "approved": true
+      "approved": true,
+      "topics": [
+        "Writing & Copy"
+      ]
     }
   }
 }

@@ -39,6 +39,12 @@ test('resources.json is served and skills outputs stay pure', async ({ request }
   expect(resourcesJson.resources[0]).toHaveProperty('url');
   expect(resourcesJson.resources.map((r) => r.url)).toContain('https://jellykit.dev/');
 
+  for (const url of ['https://cleverhumanizer.ai/', 'https://quillbot.com/', 'https://www.perplexity.ai/']) {
+    const resource = resourcesJson.resources.find((r) => r.url === url);
+    expect(resource, url).toBeDefined();
+    expect(resource.topics).toEqual(['Writing & Copy']);
+  }
+
   const skillsJson = await (await request.get('/skills.json')).json();
   expect(skillsJson.resources).toBeUndefined();
 
