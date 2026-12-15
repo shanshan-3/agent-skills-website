@@ -1,0 +1,156 @@
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const YAML = require('yaml');
+
+const REPO_RE = /^[\w.-]+\/[\w.-]+$/;
+
+function parseFrontmatter(text) {
+  const match = text.match(/^---\r?\n([\s\S]*?)\r?\n---[ \t]*\r?\n?/);
+  if (!match) return { data: {}, content: text };
+  const raw = match[1];
+  let data = {};
+  try {
+    data = YAML.parse(raw) || {};
+  } catch {
+    // Lenient fallback: unquoted colons in values break strict YAML.
+    for (const line of raw.split(/\r?\n/)) {
+      if (!line || /^\s/.test(line) || line.trim().startsWith('#')) continue;
+      const i = line.indexOf(':');
+      if (i === -1) continue;
+      let value = line.slice(i + 1).trim();
+      if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
+        value = value.slice(1, -1);
+      }
+      data[line.slice(0, i).trim()] = value;
+    }
+  }
+  return { data, content: text.slice(match[0].length) };
+}
+
+function listFiles(dir, base = dir, out = []) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name === '.git' || entry.name === '.env' || entry.name.startsWith('.env.')) continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) listFiles(full, base, out);
+    else if (entry.isFile()) out.push(path.relative(base, full).split(path.sep).join('/'));
+  }
+  return out.sort();
+}
+
+function cleanRepo(value) {
+  if (!value || typeof value !== 'string') return null;
+  const repo = value.replace(/\.git$/, '').replace(/^https?:\/\/github\.com\//, '');
+  return REPO_RE.test(repo) ? repo : null;
+}
+
+async function defaultFetchStars(repo) {
+  const res = await fetch(`https://api.github.com/repos/${repo}`, {
+    headers: { 'user-agent': 'agent-skills-website sync' },
+  });
+  if (!res.ok) throw new Error(`GitHub ${res.status} for ${repo}`);
+  const body = await res.json();
+  return typeof body.stargazers_count === 'number' ? body.stargazers_count : null;
+}
+
+async function syncSkills({
+  skillsRoot,
+  lockfilePath,
+  curationPath,
+  outPath,
+  fetchStars = defaultFetchStars,
+  cachedStars = {},
+}) {
+  const lock = lockfilePath && fs.existsSync(lockfilePath)
+    ? JSON.parse(fs.readFileSync(lockfilePath, 'utf8'))
+    : { skills: {} };
+  const curation = curationPath && fs.existsSync(curationPath)
+    ? JSON.parse(fs.readFileSync(curationPath, 'utf8'))
+    : { skills: {} };
+  const overrides = curation.skills || {};
+
+  const dirs = fs.readdirSync(skillsRoot, { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .map((d) => d.name)
+    .sort();
+
+  const starCache = new Map();
+  const skills = [];
+  for (const slug of dirs) {
+    const dir = path.join(skillsRoot, slug);
+    const skillMd = path.join(dir, 'SKILL.md');
+    const { data } = fs.existsSync(skillMd)
+      ? parseFrontmatter(fs.readFileSync(skillMd, 'utf8'))
+      : { data: {} };
+    const locked = (lock.skills || {})[slug] || {};
+    const mine = overrides[slug] || {};
+    const sourceRepo = cleanRepo(mine.sourceRepo) || cleanRepo(locked.source);
+
+    let stars = null;
+    if (sourceRepo) {
+      if (!starCache.has(sourceRepo)) {
+        try {
+          starCache.set(sourceRepo, (await fetchStars(sourceRepo)) ?? cachedStars[sourceRepo] ?? null);
+        } catch {
+          starCache.set(sourceRepo, cachedStars[sourceRepo] ?? null);
+        }
+      }
+      stars = starCache.get(sourceRepo);
+    }
+
+    const files = listFiles(dir);
+    skills.push({
+      slug,
+      name: data.name || slug,
+      description: data.description || '',
+      sourceRepo,
+      stars,
+      installedAt: locked.installedAt || null,
+      updatedAt: locked.updatedAt || null,
+      featured: Boolean(mine.featured),
+      note: mine.note || '',
+      topics: Array.isArray(mine.topics) ? mine.topics : [],
+      hasScripts: files.some((f) => f.startsWith('scripts/')),
+      files,
+    });
+  }
+
+  skills.sort((a, b) =>
+    Number(b.featured) - Number(a.featured) ||
+    (b.stars ?? -1) - (a.stars ?? -1) ||
+    String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')) ||
+    a.slug.localeCompare(b.slug));
+
+  const catalog = { generatedAt: new Date().toISOString(), skills };
+  if (outPath) {
+    fs.mkdirSync(path.dirname(outPath), { recursive: true });
+    fs.writeFileSync(outPath, JSON.stringify(catalog, null, 2) + '\n');
+  }
+  return catalog;
+}
+
+async function main() {
+  const root = path.join(__dirname, '..');
+  const agentsDir = path.join(os.homedir(), '.agents');
+  const outPath = path.join(root, 'data', 'catalog.json');
+  let cachedStars = {};
+  if (fs.existsSync(outPath)) {
+    for (const s of JSON.parse(fs.readFileSync(outPath, 'utf8')).skills || []) {
+      if (s.sourceRepo && s.stars != null) cachedStars[s.sourceRepo] = s.stars;
+    }
+  }
+  const catalog = await syncSkills({
+    skillsRoot: process.env.SKILLS_ROOT || path.join(agentsDir, 'skills'),
+    lockfilePath: path.join(agentsDir, '.skill-lock.json'),
+    curationPath: path.join(root, 'curation.json'),
+    outPath,
+    cachedStars,
+  });
+  console.log(`synced ${catalog.skills.length} skills -> ${path.relative(root, outPath)}`);
+}
+
+if (require.main === module) {
+  main().catch((err) => { console.error(err); process.exit(1); });
+}
+
+module.exports = { syncSkills, parseFrontmatter };
