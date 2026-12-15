@@ -5,7 +5,7 @@ test('packs directory navigates to a pack page with install command', async ({ p
   await expect(page.getByRole('heading', { name: 'Packs' })).toBeVisible();
   await page.getByRole('link', { name: /Mobile & Expo/ }).click();
   await expect(page).toHaveURL(/\/p\/mobile-expo$/);
-  await expect(page.getByRole('heading', { name: 'Mobile & Expo' }), { timeout: 15000 }).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Mobile & Expo' })).toBeVisible({ timeout: 15000 });
   await expect(page.getByText(/npx skills add .*\/p\/mobile-expo/)).toBeVisible();
   await expect(page.getByRole('link', { name: 'animate-expo' })).toBeVisible();
 });

@@ -72,7 +72,7 @@ export default async function SkillPage({ params }) {
 
   return (
     <article>
-      <Link href="/" className="mb-5 inline-block font-mono text-[12px] text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100">
+      <Link href="/" prefetch={false} className="mb-5 inline-block font-mono text-[12px] text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100">
         ← all skills
       </Link>
 

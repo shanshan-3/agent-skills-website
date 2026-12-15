@@ -1,5 +1,30 @@
 {
-  "skills": {},
+  "skills": {
+    "design": {
+      "sourceRepo": ""
+    },
+    "design-system": {
+      "sourceRepo": ""
+    },
+    "security-best-practices": {
+      "sourceRepo": ""
+    },
+    "supabase-postgres-best-practices": {
+      "sourceRepo": ""
+    },
+    "ui-styling": {
+      "sourceRepo": ""
+    },
+    "ui-ux-audit": {
+      "sourceRepo": ""
+    },
+    "ui-ux-pro-max": {
+      "sourceRepo": ""
+    },
+    "website-audit": {
+      "sourceRepo": ""
+    }
+  },
   "packs": [
     {
       "slug": "ui-design-craft",

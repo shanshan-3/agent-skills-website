@@ -22,7 +22,7 @@ export default async function TopicPage({ params }) {
 
   return (
     <>
-      <Link href="/topic" className="mb-5 inline-block font-mono text-[12px] text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100">
+      <Link href="/topic" prefetch={false} className="mb-5 inline-block font-mono text-[12px] text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100">
         ← all topics
       </Link>
       <h1 className="mb-2 text-2xl font-semibold tracking-tight">{topic.title}</h1>

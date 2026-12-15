@@ -26,7 +26,7 @@ export default async function PackPage({ params }) {
 
   return (
     <>
-      <Link href="/packs" className="mb-5 inline-block font-mono text-[12px] text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100">
+      <Link href="/packs" prefetch={false} className="mb-5 inline-block font-mono text-[12px] text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100">
         ← all packs
       </Link>
       <h1 className="mb-2 text-2xl font-semibold tracking-tight">{pack.title}</h1>

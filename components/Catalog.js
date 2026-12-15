@@ -101,7 +101,7 @@ export default function Catalog({ skills, topics = [], repos = [], packs = [] })
               className="rounded-lg border border-zinc-200 bg-white p-4 transition-colors hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-zinc-600"
             >
               <div className="mb-1.5 flex items-baseline justify-between gap-2">
-                <Link href={`/skills/${skill.slug}`} className="font-mono text-sm font-semibold text-zinc-900 hover:underline dark:text-zinc-100">{skill.name}</Link>
+                <Link href={`/skills/${skill.slug}`} prefetch={false} className="font-mono text-sm font-semibold text-zinc-900 hover:underline dark:text-zinc-100">{skill.name}</Link>
                 {skill.stars != null && (
                   <span className="shrink-0 font-mono text-[11px] text-amber-600 dark:text-amber-400">★ {skill.stars.toLocaleString()}</span>
                 )}

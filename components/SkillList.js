@@ -6,7 +6,7 @@ export default function SkillList({ skills }) {
       {skills.map((skill) => (
         <li key={skill.slug} className="px-4 py-3">
           <div className="mb-0.5 flex items-baseline justify-between gap-3">
-            <Link href={`/skills/${skill.slug}`} className="font-mono text-sm font-semibold hover:underline">
+            <Link href={`/skills/${skill.slug}`} prefetch={false} className="font-mono text-sm font-semibold hover:underline">
               {skill.name}
             </Link>
             {skill.stars != null && (

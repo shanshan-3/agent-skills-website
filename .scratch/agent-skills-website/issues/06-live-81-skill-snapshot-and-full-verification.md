@@ -6,7 +6,9 @@
 
 **Status:** ready-for-agent
 
-- [ ] All 81 installed **Skills** (73 locked + 8 without `.skill-lock.json` entries) are synced into the repository with `.git`/`.env*` stripped and `scripts/` accurately flagged
-- [ ] **Curation Manifest** seeds domain **Packs** (without "My Daily Workflow" or "Daily Driver") and provides clear manual `sourceRepo` slots for the 8 lockfile-less **Skills**
-- [ ] `next build` produces a complete static export (`out/`) containing all 81 **Skill** pages, **Topic** pages, **Source Repo** pages, **Pack** pages, `/resources`, `/.well-known/agent-skills/`, `/skills.json`, `/resources.json`, and `/llms.txt`
-- [ ] Full Node test suite and Playwright test suite pass against the real 81-skill static build, with zero `.ts`/`.tsx` files in the project
+- [x] All 81 installed **Skills** (73 locked + 8 without `.skill-lock.json` entries) are synced into the repository with `.git`/`.env*` stripped and `scripts/` accurately flagged
+- [x] **Curation Manifest** seeds domain **Packs** (without "My Daily Workflow" or "Daily Driver") and provides clear manual `sourceRepo` slots for the 8 lockfile-less **Skills**
+- [x] `next build` produces a complete static export (`out/`) containing all 81 **Skill** pages, **Topic** pages, **Source Repo** pages, **Pack** pages, `/resources`, `/.well-known/agent-skills/`, `/skills.json`, `/resources.json`, and `/llms.txt`
+- [x] Full Node test suite and Playwright test suite pass against the real 81-skill static build, with zero `.ts`/`.tsx` files in the project
+
+**Close-out notes:** Completed and verified in post-review fix ticket 07 (`.scratch/post-review-fixes/issues/07-ticket-06-completion-and-verification.md`): fresh sync (81 skills, only GitHub star drift vs the prior snapshot), fresh clean build (121 pages), 1453-check completeness audit green (all pages, root/per-skill/Pack well-known indexes with sha256 digests and complete archive file sets, `skills.json`, `resources.json`, `llms.txt`, zero `.ts`/`.tsx`), Node unit 25/25 and Playwright e2e 22/22 against the real catalog.

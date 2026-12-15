@@ -19,6 +19,7 @@ export default function PacksPage() {
             <li key={pack.slug}>
               <Link
                 href={`/p/${pack.slug}`}
+                prefetch={false}
                 className="block rounded-lg border border-zinc-200 p-4 hover:border-zinc-400 dark:border-zinc-800 dark:hover:border-zinc-600"
               >
                 <span className="mb-1 block font-mono text-sm font-semibold">{pack.title}</span>
