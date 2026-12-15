@@ -4,6 +4,8 @@ const path = require('node:path');
 const YAML = require('yaml');
 
 const REPO_RE = /^[\w.-]+\/[\w.-]+$/;
+const TEXT_EXT = /\.(md|txt|js|jsx|ts|tsx|mjs|cjs|py|sh|json|css|html|xml|yml|yaml|toml|csv|svg)$/i;
+const MAX_CONTENT_BYTES = 256 * 1024;
 
 function parseFrontmatter(text) {
   const match = text.match(/^---\r?\n([\s\S]*?)\r?\n---[ \t]*\r?\n?/);
@@ -79,9 +81,8 @@ async function syncSkills({
   for (const slug of dirs) {
     const dir = path.join(skillsRoot, slug);
     const skillMd = path.join(dir, 'SKILL.md');
-    const { data } = fs.existsSync(skillMd)
-      ? parseFrontmatter(fs.readFileSync(skillMd, 'utf8'))
-      : { data: {} };
+    const raw = fs.existsSync(skillMd) ? fs.readFileSync(skillMd, 'utf8') : '';
+    const { data, content: body } = parseFrontmatter(raw);
     const locked = (lock.skills || {})[slug] || {};
     const mine = overrides[slug] || {};
     const sourceRepo = cleanRepo(mine.sourceRepo) || cleanRepo(locked.source);
@@ -99,10 +100,21 @@ async function syncSkills({
     }
 
     const files = listFiles(dir);
+    const fileContents = {};
+    for (const rel of files) {
+      if (rel === 'SKILL.md' || !TEXT_EXT.test(rel)) continue;
+      const full = path.join(dir, ...rel.split('/'));
+      if (fs.statSync(full).size > MAX_CONTENT_BYTES) continue;
+      fileContents[rel] = fs.readFileSync(full, 'utf8');
+    }
     skills.push({
       slug,
       name: data.name || slug,
       description: data.description || '',
+      frontmatter: JSON.parse(JSON.stringify(data)),
+      raw,
+      body,
+      fileContents,
       sourceRepo,
       stars,
       installedAt: locked.installedAt || null,

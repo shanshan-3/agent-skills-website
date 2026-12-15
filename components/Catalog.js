@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
 
 function matches(skill, q) {
   const haystack = [skill.name, skill.slug, skill.description, skill.sourceRepo || '', ...(skill.topics || [])]
@@ -61,7 +62,7 @@ export default function Catalog({ skills }) {
               className="rounded-lg border border-zinc-200 bg-white p-4 transition-colors hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-zinc-600"
             >
               <div className="mb-1.5 flex items-baseline justify-between gap-2">
-                <span className="font-mono text-sm font-semibold text-zinc-900 dark:text-zinc-100">{skill.name}</span>
+                <Link href={`/skills/${skill.slug}`} className="font-mono text-sm font-semibold text-zinc-900 hover:underline dark:text-zinc-100">{skill.name}</Link>
                 {skill.stars != null && (
                   <span className="shrink-0 font-mono text-[11px] text-amber-600 dark:text-amber-400">★ {skill.stars.toLocaleString()}</span>
                 )}

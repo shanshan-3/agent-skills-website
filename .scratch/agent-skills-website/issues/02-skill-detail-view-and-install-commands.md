@@ -6,8 +6,8 @@
 
 **Status:** ready-for-agent
 
-- [ ] Every **Skill** in the catalog has a statically exported `/skills/<slug>` detail page reachable from catalog cards
-- [ ] Detail page renders formatted `SKILL.md`, frontmatter metadata, and optional owner note
-- [ ] Interactive bundled file tree lets visitors select and preview `references/`, `scripts/`, `assets/`, and companion text/Markdown files, and displays a clear badge when executable `scripts/` are included
-- [ ] Install command displays `npx skills add <owner>/<repo> --skill <name>` whenever `.skill-lock.json` or the **Curation Manifest** provides an owner, and falls back to the site **Well-Known Endpoint** URL otherwise
-- [ ] One-click Copy command, Copy `SKILL.md`, and Download `SKILL.md` controls work in Playwright tests on the built static export
+- [x] Every **Skill** in the catalog has a statically exported `/skills/<slug>` detail page reachable from catalog cards
+- [x] Detail page renders formatted `SKILL.md`, frontmatter metadata, and optional owner note
+- [x] Interactive bundled file tree lets visitors select and preview `references/`, `scripts/`, `assets/`, and companion text/Markdown files, and displays a clear badge when executable `scripts/` are included
+- [x] Install command displays `npx skills add <owner>/<repo> --skill <name>` whenever `.skill-lock.json` or the **Curation Manifest** provides an owner, and falls back to the site **Well-Known Endpoint** URL otherwise
+- [x] One-click Copy command, Copy `SKILL.md`, and Download `SKILL.md` controls work in Playwright tests on the built static export

@@ -62,3 +62,37 @@ At the beginning of every coding session:
 - Do not claim a skill was loaded if it was not actually available.
 - Avoid unnecessary planning, documentation, and repetitive status updates.
 
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
+
+4. Automatic Test Cleanup — Cleanup
+- Automatically clean up temporary files created during testing.
+- Delete temporary test scripts once they are no longer needed.
+- Remove generated test data, mock files, temporary databases, and test artifacts after testing.
+- Clean up temporary screenshots, logs, and build artifacts created exclusively for debugging.
+- Never delete existing permanent test files, test suites, fixtures, or user data.
+- Never delete files outside the current task's scope.
+- Run cleanup after tests finish, whether they pass or fail.
+- Verify that cleanup does not affect application functionality.
+- If a test artifact is needed for debugging or reproduction, preserve it until the issue is resolved.
+Important distinction:
+- Temporary test files → Automatically delete.
+- Permanent unit/integration tests → Keep.
+- Production data → Never delete.
+- Test reports needed for verification → Keep when relevant.

@@ -14,8 +14,10 @@ test('catalog home renders skills dark-first', async ({ page }) => {
 
 test('/ focuses search and filters skills', async ({ page }) => {
   const search = page.getByLabel('Search skills');
-  await page.keyboard.press('/');
-  await expect(search).toBeFocused();
+  await expect.poll(async () => {
+    await page.keyboard.press('/');
+    return search.evaluate((el) => document.activeElement === el);
+  }, { timeout: 5000 }).toBe(true);
   await search.fill('animate-expo');
   await expect(page.getByText('animate-expo', { exact: true })).toBeVisible();
   await expect(page.getByText('antislop', { exact: true })).toHaveCount(0);

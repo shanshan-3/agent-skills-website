@@ -1,15 +1,10 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import Catalog from '../components/Catalog';
-
-function loadSkills() {
-  const file = path.join(process.cwd(), 'data', 'catalog.json');
-  if (!fs.existsSync(file)) return [];
-  return JSON.parse(fs.readFileSync(file, 'utf8')).skills || [];
-}
+import { loadSkills } from '../lib/catalog';
 
 export default function HomePage() {
-  const skills = loadSkills();
+  const skills = loadSkills().map(({ slug, name, description, sourceRepo, stars, featured, topics, hasScripts }) => ({
+    slug, name, description, sourceRepo, stars, featured, topics, hasScripts,
+  }));
   return (
     <>
       <div className="mb-8">

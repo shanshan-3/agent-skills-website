@@ -115,6 +115,39 @@ test('parseFrontmatter handles unquoted colons in descriptions', () => {
   assert.equal(data.description, 'Use when: building things');
 });
 
+test('sync captures raw SKILL.md, frontmatter, body, and text file contents', async () => {
+  const { catalog } = await run();
+  const alpha = catalog.skills.find((s) => s.slug === 'alpha');
+  assert.equal(alpha.frontmatter.license, 'MIT');
+  assert.equal(alpha.frontmatter.name, 'alpha');
+  assert.ok(alpha.raw.startsWith('---\nname: alpha'));
+  assert.ok(alpha.body.includes('# alpha'));
+  assert.equal(alpha.fileContents['references/guide.md'], '# Guide\n');
+  assert.equal(alpha.fileContents['scripts/run.js'], 'console.log(1)\n');
+  assert.equal(alpha.fileContents['SKILL.md'], undefined, 'SKILL.md itself is not duplicated into fileContents');
+});
+
+test('sync excludes binary and oversized files from fileContents but keeps them listed', async () => {
+  const f = fixture();
+  const pngPath = path.join(f.skillsRoot, 'alpha', 'assets', 'img.png');
+  fs.mkdirSync(path.dirname(pngPath), { recursive: true });
+  fs.writeFileSync(pngPath, Buffer.from([0x89, 0x50, 0x4e, 0x47]));
+  const bigPath = path.join(f.skillsRoot, 'alpha', 'references', 'big.md');
+  fs.writeFileSync(bigPath, 'x'.repeat(300 * 1024));
+  const catalog = await syncSkills({
+    skillsRoot: f.skillsRoot,
+    lockfilePath: f.lockfilePath,
+    curationPath: f.curationPath,
+    outPath: path.join(f.root, 'catalog.json'),
+    fetchStars: async () => null,
+  });
+  const alpha = catalog.skills.find((s) => s.slug === 'alpha');
+  assert.ok(alpha.files.includes('assets/img.png'));
+  assert.ok(alpha.files.includes('references/big.md'));
+  assert.equal(alpha.fileContents['assets/img.png'], undefined);
+  assert.equal(alpha.fileContents['references/big.md'], undefined);
+});
+
 test('curation sourceRepo override wins over lockfile', async () => {
   const f = fixture();
   const curation = JSON.parse(fs.readFileSync(f.curationPath, 'utf8'));
