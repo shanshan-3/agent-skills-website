@@ -31,6 +31,8 @@ test('file tree previews bundled markdown files', async ({ page }) => {
   await page.goto('/skills/animate-expo');
   await page.getByRole('button', { name: 'RECIPES.md', exact: true }).click();
   await expect(page.getByText('Expo Animation Recipes')).toBeVisible();
+  await page.getByRole('button', { name: 'SKILL.md', exact: true }).click();
+  await expect(page.locator('aside').getByText('Building Animations in Expo')).toBeVisible();
 });
 
 test('local skill falls back to well-known install URL and warns about scripts', async ({ page }) => {

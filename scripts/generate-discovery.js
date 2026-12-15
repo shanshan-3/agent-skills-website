@@ -35,17 +35,20 @@ function tarHeader(name, mode, size) {
 }
 
 function buildSkillArchive(skill) {
-  const files = [{ path: 'SKILL.md', content: skill.raw || '', mode: 0o644 }];
-  for (const rel of Object.keys(skill.fileContents || {}).sort()) {
-    files.push({
-      path: rel,
-      content: skill.fileContents[rel],
-      mode: rel.startsWith('scripts/') ? 0o755 : 0o644,
-    });
+  const byPath = new Map();
+  for (const [rel, content] of Object.entries(skill.fileContents || {})) {
+    byPath.set(rel, Buffer.from(content, 'utf8'));
   }
+  for (const [rel, b64] of Object.entries(skill.fileBlobs || {})) {
+    byPath.set(rel, Buffer.from(b64, 'base64'));
+  }
+  byPath.set('SKILL.md', Buffer.from(skill.raw || '', 'utf8'));
+  const files = [...byPath.entries()]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([p, body]) => ({ path: p, body, mode: p.startsWith('scripts/') ? 0o755 : 0o644 }));
   const chunks = [];
   for (const file of files) {
-    const body = Buffer.from(file.content, 'utf8');
+    const body = file.body;
     chunks.push(tarHeader(file.path, file.mode, body.length));
     chunks.push(body);
     const pad = (512 - (body.length % 512)) % 512;

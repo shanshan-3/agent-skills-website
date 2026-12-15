@@ -15,7 +15,7 @@ function fixture() {
     slug: 'alpha', name: 'alpha', description: 'Alpha desc', sourceRepo: null,
     raw: '---\nname: alpha\ndescription: Alpha desc\n---\n# Alpha\n',
     body: '# Alpha\n', topics: ['Engineering'], featured: false, hasScripts: true,
-    files: ['SKILL.md', 'references/guide.md', 'scripts/run.js'], fileContents: {},
+    files: ['SKILL.md', 'references/guide.md', 'scripts/run.js'], fileContents: {}, fileBlobs: {},
     ...over,
   });
   const catalog = {
@@ -27,6 +27,7 @@ function fixture() {
           'references/guide.md': '# Guide\n',
           'scripts/run.js': 'console.log(1)\n',
         },
+        fileBlobs: { 'assets/img.png': Buffer.from([0x89, 0x50, 0x00, 0xff]).toString('base64') },
       }),
       skill({ slug: 'beta', name: 'beta', description: 'Beta desc', sourceRepo: 'o/r', raw: '---\nname: beta\ndescription: Beta desc\n---\n# Beta\n', files: ['SKILL.md'], fileContents: {} }),
       skill({ slug: 'gamma', name: 'gamma', description: 'g'.repeat(2000), sourceRepo: null, files: ['SKILL.md'], fileContents: {} }),
@@ -98,6 +99,7 @@ test('archive artifacts contain SKILL.md and bundled text files', () => {
   assert.ok(names.includes('SKILL.md'));
   assert.ok(names.includes('references/guide.md'));
   assert.ok(names.includes('scripts/run.js'));
+  assert.ok(names.includes('assets/img.png'), 'binary files are archived too');
   assert.ok(text.includes('# Alpha'));
   assert.ok(text.includes('# Guide'));
 });

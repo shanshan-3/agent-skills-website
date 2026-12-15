@@ -5,8 +5,9 @@ import MarkdownText from './MarkdownText';
 
 export default function FileExplorer({ files, contents }) {
   const [selected, setSelected] = useState(null);
-  const content = selected ? contents[selected] : undefined;
+  const rawContent = selected ? contents[selected] : undefined;
   const isMd = selected && /\.md$/i.test(selected);
+  const content = isMd && rawContent ? rawContent.replace(/^---\r?\n[\s\S]*?\r?\n---[ \t]*\r?\n?/, '') : rawContent;
 
   return (
     <div className="overflow-hidden rounded-lg border border-zinc-200 dark:border-zinc-800">
@@ -38,7 +39,7 @@ export default function FileExplorer({ files, contents }) {
         )}
         {selected && content === undefined && (
           <p className="text-[13px] text-zinc-500 dark:text-zinc-500">
-            Preview unavailable — binary file or larger than 256 KB.
+            Preview unavailable — binary file.
           </p>
         )}
         {selected && content !== undefined && isMd && <MarkdownText>{content}</MarkdownText>}

@@ -125,14 +125,15 @@ test('sync captures raw SKILL.md, frontmatter, body, and text file contents', as
   assert.ok(alpha.body.includes('# alpha'));
   assert.equal(alpha.fileContents['references/guide.md'], '# Guide\n');
   assert.equal(alpha.fileContents['scripts/run.js'], 'console.log(1)\n');
-  assert.equal(alpha.fileContents['SKILL.md'], undefined, 'SKILL.md itself is not duplicated into fileContents');
+  assert.equal(alpha.fileContents['SKILL.md'], alpha.raw, 'SKILL.md is previewable from fileContents');
 });
 
-test('sync excludes binary and oversized files from fileContents but keeps them listed', async () => {
+test('sync stores binary files base64-encoded and oversized text in full', async () => {
   const f = fixture();
+  const pngBytes = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x00, 0xff]);
   const pngPath = path.join(f.skillsRoot, 'alpha', 'assets', 'img.png');
   fs.mkdirSync(path.dirname(pngPath), { recursive: true });
-  fs.writeFileSync(pngPath, Buffer.from([0x89, 0x50, 0x4e, 0x47]));
+  fs.writeFileSync(pngPath, pngBytes);
   const bigPath = path.join(f.skillsRoot, 'alpha', 'references', 'big.md');
   fs.writeFileSync(bigPath, 'x'.repeat(300 * 1024));
   const catalog = await syncSkills({
@@ -146,7 +147,9 @@ test('sync excludes binary and oversized files from fileContents but keeps them 
   assert.ok(alpha.files.includes('assets/img.png'));
   assert.ok(alpha.files.includes('references/big.md'));
   assert.equal(alpha.fileContents['assets/img.png'], undefined);
-  assert.equal(alpha.fileContents['references/big.md'], undefined);
+  assert.ok(Buffer.from(alpha.fileBlobs['assets/img.png'], 'base64').equals(pngBytes), 'binary round-trips byte-for-byte');
+  assert.equal(alpha.fileContents['references/big.md'].length, 300 * 1024);
+  assert.equal(Object.keys(alpha.fileContents).length + Object.keys(alpha.fileBlobs).length, alpha.files.length, 'every listed file has stored contents');
 });
 
 test('classifyTopics classifies mobile and UI skills from slug and description', () => {

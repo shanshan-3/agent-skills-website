@@ -4,8 +4,6 @@ const path = require('node:path');
 const YAML = require('yaml');
 
 const REPO_RE = /^[\w.-]+\/[\w.-]+$/;
-const TEXT_EXT = /\.(md|txt|js|jsx|ts|tsx|mjs|cjs|py|sh|json|css|html|xml|yml|yaml|toml|csv|svg)$/i;
-const MAX_CONTENT_BYTES = 256 * 1024;
 
 const TOPIC_RULES = [
   { title: 'UI & Design', slugRe: /design|ui-|frontend|html-|motion|animation|animate|prototype|wireframe|impeccable|emil|taste|logo|break-ui|antislop-ui|antislop-layoutmobile/, descRe: /\b(ui|ux|design|frontend|animation|motion|typography|css|tailwind|visual|wireframe|icons?|components?)\b/i },
@@ -123,11 +121,11 @@ async function syncSkills({
 
     const files = listFiles(dir);
     const fileContents = {};
+    const fileBlobs = {};
     for (const rel of files) {
-      if (rel === 'SKILL.md' || !TEXT_EXT.test(rel)) continue;
-      const full = path.join(dir, ...rel.split('/'));
-      if (fs.statSync(full).size > MAX_CONTENT_BYTES) continue;
-      fileContents[rel] = fs.readFileSync(full, 'utf8');
+      const bytes = fs.readFileSync(path.join(dir, ...rel.split('/')));
+      if (bytes.subarray(0, 8000).includes(0)) fileBlobs[rel] = bytes.toString('base64');
+      else fileContents[rel] = bytes.toString('utf8');
     }
     skills.push({
       slug,
@@ -137,6 +135,7 @@ async function syncSkills({
       raw,
       body,
       fileContents,
+      fileBlobs,
       sourceRepo,
       stars,
       installedAt: locked.installedAt || null,
