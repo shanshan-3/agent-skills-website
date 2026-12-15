@@ -119,7 +119,7 @@ function generateDiscovery({ catalogPath, curationPath, outDir, resources = [], 
       featured: s.featured,
       topics: s.topics,
       hasScripts: s.hasScripts,
-      url: `/skills/${s.slug}`,
+      url: `/skills/skills/${s.slug}`,
     })),
     packs: packs.map((p) => ({
       slug: p.slug,
@@ -127,7 +127,7 @@ function generateDiscovery({ catalogPath, curationPath, outDir, resources = [], 
       description: p.description,
       topics: p.topics || [],
       skills: p.skills.map((s) => s.slug),
-      url: `/p/${p.slug}`,
+      url: `/skills/p/${p.slug}`,
     })),
   };
   fs.mkdirSync(outDir, { recursive: true });
@@ -138,15 +138,15 @@ function generateDiscovery({ catalogPath, curationPath, outDir, resources = [], 
   const lines = [
     '# shanshan-3 — Agent Skills',
     '',
-    '> Curated Agent Skills showcase. Browse at / and install with `npx skills add`.',
+    '> Curated Agent Skills showcase. Browse at /skills/ and install with `npx skills add`.',
     '',
     '## Skills',
     '',
-    ...skills.map((s) => `- ${s.name} (${s.slug}): ${short(s.description)} [${s.sourceRepo || 'Local Skill'}] /skills/${s.slug}`),
+    ...skills.map((s) => `- ${s.name} (${s.slug}): ${short(s.description)} [${s.sourceRepo || 'Local Skill'}] /skills/skills/${s.slug}`),
     '',
     '## Packs',
     '',
-    ...packs.map((p) => `- ${p.title} (/p/${p.slug}): ${short(p.description)} Includes: ${p.skills.map((s) => s.slug).join(', ')}`),
+    ...packs.map((p) => `- ${p.title} (/skills/p/${p.slug}): ${short(p.description)} Includes: ${p.skills.map((s) => s.slug).join(', ')}`),
     '',
     '## Resources',
     '',
@@ -169,7 +169,8 @@ async function main() {
   const summary = generateDiscovery({
     catalogPath: path.join(root, 'data', 'catalog.json'),
     curationPath: path.join(root, 'curation.json'),
-    outDir: path.join(root, 'public'),
+    // under public/skills so files export to out/skills/…, matching the /skills basePath
+    outDir: path.join(root, 'public', 'skills'),
     resources,
   });
   console.log(

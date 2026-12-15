@@ -11,7 +11,7 @@ test('skill card links to detail page', async ({ page }) => {
 });
 
 test('detail page renders SKILL.md, install command, copy and download', async ({ page }) => {
-  await page.goto('/skills/animate-expo');
+  await page.goto('/skills/skills/animate-expo');
   await expect(page.getByRole('heading', { level: 1, name: 'animate-expo' })).toBeVisible();
   await expect(page.getByText('Building Animations in Expo')).toBeVisible();
   await expect(page.getByText('npx skills add emilkowalski/skills --skill animate-expo')).toBeVisible();
@@ -28,7 +28,7 @@ test('detail page renders SKILL.md, install command, copy and download', async (
 });
 
 test('file tree previews bundled markdown files', async ({ page }) => {
-  await page.goto('/skills/animate-expo');
+  await page.goto('/skills/skills/animate-expo');
   await page.getByRole('button', { name: 'RECIPES.md', exact: true }).click();
   await expect(page.getByText('Expo Animation Recipes')).toBeVisible();
   await page.getByRole('button', { name: 'SKILL.md', exact: true }).click();
@@ -36,13 +36,13 @@ test('file tree previews bundled markdown files', async ({ page }) => {
 });
 
 test('local skill falls back to well-known install URL and warns about scripts', async ({ page }) => {
-  await page.goto('/skills/design');
+  await page.goto('/skills/skills/design');
   await expect(page.getByText(/npx skills add .*\/s\/design/)).toBeVisible();
   await expect(page.getByText(/includes executable/)).toBeVisible();
 });
 
 test('frontmatter metadata is rendered', async ({ page }) => {
-  await page.goto('/skills/antislop');
+  await page.goto('/skills/skills/antislop');
   await expect(page.getByText('Allowed tools')).toBeVisible();
   await expect(page.getByText('Read, Write, Edit, Glob, Grep')).toBeVisible();
 });

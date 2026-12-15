@@ -15,7 +15,8 @@ const types = {
 };
 
 http.createServer((req, res) => {
-  const urlPath = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+  // strip the /skills basePath: out/ files sit at the root, URLs carry the prefix
+  const urlPath = decodeURIComponent(new URL(req.url, 'http://localhost').pathname).replace(/^\/skills(?=\/|$)/, '') || '/';
   let file = path.join(root, urlPath);
   if (!file.startsWith(root)) { res.writeHead(403).end(); return; }
   if (!path.extname(file) && fs.existsSync(file + '.html')) file = file + '.html';

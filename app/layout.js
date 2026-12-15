@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import './globals.css';
 import ThemeToggle from '../components/ThemeToggle';
 import SearchShortcut from '../components/SearchShortcut';
@@ -17,13 +18,13 @@ export default function RootLayout({ children }) {
         <SearchShortcut />
         <header className="border-b border-zinc-200 dark:border-zinc-900">
           <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
-            <a href="/" className="font-mono text-sm font-semibold tracking-tight">
+            <Link href="/" prefetch={false} className="font-mono text-sm font-semibold tracking-tight">
               shanshan-3 <span className="font-normal text-zinc-500 dark:text-zinc-500">/ agent-skills</span>
-            </a>
+            </Link>
             <nav className="flex items-center gap-4">
-              <a href="/packs" className="font-mono text-[12px] text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100">Packs</a>
-              <a href="/topic" className="font-mono text-[12px] text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100">Topics</a>
-              <a href="/resources" className="font-mono text-[12px] text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100">Resources</a>
+              <Link href="/packs" prefetch={false} className="font-mono text-[12px] text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100">Packs</Link>
+              <Link href="/topic" prefetch={false} className="font-mono text-[12px] text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100">Topics</Link>
+              <Link href="/resources" prefetch={false} className="font-mono text-[12px] text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100">Resources</Link>
               <ThemeToggle />
             </nav>
           </div>
