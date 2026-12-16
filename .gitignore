@@ -9,3 +9,5 @@ public/skills/
 bookmarks-quarantine.json
 # raw Chrome exports (may contain private URLs) — import via npm run import-bookmarks
 bookmarks_*.html
+# local agent skill cache
+.claude/
