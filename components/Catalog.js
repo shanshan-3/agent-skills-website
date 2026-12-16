@@ -6,7 +6,20 @@ import { slugifyTopic } from '../lib/topics';
 import { SEARCH_INPUT_ATTR } from '../lib/search-input';
 
 const selectClass =
-  'rounded-md border border-zinc-300 bg-white px-2 py-1.5 font-mono text-[12px] text-zinc-700 outline-none focus:border-zinc-500 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:focus:border-zinc-500';
+  'rounded-lg border border-hairline bg-canvas px-3 py-1.5 text-[12px] text-secondary outline-none transition-colors focus:border-strong';
+
+const SHORT_TOPIC_LABELS = {
+  'Engineering Workflow': 'Engineering',
+  'Web & Performance': 'Web & Perf',
+  'Security & Audits': 'Security',
+  'Writing & Copy': 'Writing',
+  'Mobile & Expo': 'Mobile',
+  'UI & Design': 'UI & Design',
+};
+
+function shortTopicLabel(topic) {
+  return SHORT_TOPIC_LABELS[topic] || topic;
+}
 
 function matches(skill, q) {
   const haystack = [skill.name, skill.slug, skill.description, skill.sourceRepo || '', ...(skill.topics || [])]
@@ -40,96 +53,137 @@ export default function Catalog({ skills, topics = [], repos = [], packs = [] })
   }, [skills, query, topic, repo, packSkillSlugs, featuredOnly]);
 
   return (
-    <div>
-      <div className="relative mb-6">
+    <section
+      className="animate-enter rounded-[14px] border border-hairline bg-surface p-5 sm:p-6"
+      style={{ '--enter-delay': '40ms' }}
+    >
+      <div className="relative mb-4">
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+          className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted"
+        >
+          <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="2" />
+          <path d="m20 20-3.5-3.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </svg>
         <input
           {...{ [SEARCH_INPUT_ATTR]: true }}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search skills, topics, repos…"
           aria-label="Search skills"
-          className="w-full rounded-lg border border-zinc-300 bg-white px-4 py-2.5 pr-10 font-mono text-sm text-zinc-900 placeholder-zinc-400 outline-none focus:border-zinc-600 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 dark:placeholder-zinc-600 dark:focus:border-zinc-500"
+          className="w-full rounded-full border border-hairline bg-canvas py-2.5 pl-10 pr-11 text-[13px] text-ink placeholder-muted outline-none transition-colors focus:border-strong"
         />
-        <kbd className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 rounded border border-zinc-300 px-1.5 font-mono text-[11px] text-zinc-400 dark:border-zinc-700 dark:text-zinc-500">/</kbd>
+        <kbd className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 rounded-full bg-elevated px-2 py-0.5 text-[10px] text-secondary">
+          /
+        </kbd>
       </div>
 
-      <div className="mb-4 flex flex-wrap items-center gap-2">
-        <select aria-label="Filter by topic" value={topic} onChange={(e) => setTopic(e.target.value)} className={selectClass}>
-          <option value="">All topics</option>
-          {topics.map((t) => (
-            <option key={t.slug} value={t.slug}>{t.title}</option>
-          ))}
-        </select>
-        <select aria-label="Filter by source repo" value={repo} onChange={(e) => setRepo(e.target.value)} className={selectClass}>
-          <option value="">All source repos</option>
-          {repos.map((r) => (
-            <option key={r} value={r}>{r}</option>
-          ))}
-        </select>
-        <select aria-label="Filter by pack" value={pack} onChange={(e) => setPack(e.target.value)} className={selectClass}>
-          <option value="">All packs</option>
-          {packs.map((p) => (
-            <option key={p.slug} value={p.slug}>{p.title}</option>
-          ))}
-        </select>
-        <button
-          type="button"
-          aria-pressed={featuredOnly}
-          onClick={() => setFeaturedOnly((v) => !v)}
-          className={`rounded-md border px-2.5 py-1.5 font-mono text-[12px] ${
-            featuredOnly
-              ? 'border-amber-400 bg-amber-50 text-amber-700 dark:border-amber-500/50 dark:bg-amber-950/40 dark:text-amber-300'
-              : 'border-zinc-300 text-zinc-600 hover:border-zinc-500 dark:border-zinc-800 dark:text-zinc-400 dark:hover:border-zinc-500'
-          }`}
-        >
-          Featured
-        </button>
-      </div>
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <select aria-label="Filter by topic" value={topic} onChange={(e) => setTopic(e.target.value)} className={selectClass}>
+            <option value="">All topics</option>
+            {topics.map((t) => (
+              <option key={t.slug} value={t.slug}>{t.title}</option>
+            ))}
+          </select>
+          <select aria-label="Filter by source repo" value={repo} onChange={(e) => setRepo(e.target.value)} className={selectClass}>
+            <option value="">All source repos</option>
+            {repos.map((r) => (
+              <option key={r} value={r}>{r}</option>
+            ))}
+          </select>
+          <select aria-label="Filter by pack" value={pack} onChange={(e) => setPack(e.target.value)} className={selectClass}>
+            <option value="">All packs</option>
+            {packs.map((p) => (
+              <option key={p.slug} value={p.slug}>{p.title}</option>
+            ))}
+          </select>
+          <button
+            type="button"
+            aria-pressed={featuredOnly}
+            onClick={() => setFeaturedOnly((v) => !v)}
+            className={`pressable rounded-lg border px-3 py-1.5 text-[12px] ${
+              featuredOnly
+                ? 'border-inverted bg-inverted text-ink-inverted'
+                : 'border-hairline bg-canvas text-secondary hover:border-strong hover:text-ink'
+            }`}
+          >
+            Featured
+          </button>
+        </div>
 
-      <p className="mb-4 font-mono text-[11px] uppercase tracking-wide text-zinc-500 dark:text-zinc-500">
-        {visible.length} {visible.length === 1 ? 'skill' : 'skills'}
-      </p>
+        <p className="micro-label">
+          {visible.length} {visible.length === 1 ? 'skill' : 'skills'}
+        </p>
+      </div>
 
       {visible.length === 0 ? (
-        <p className="rounded-lg border border-dashed border-zinc-300 p-10 text-center text-sm text-zinc-500 dark:border-zinc-800 dark:text-zinc-500">
+        <p className="rounded-xl border border-dashed border-hairline p-10 text-center text-[13px] text-muted">
           {query ? <>No skills match “{query}”.</> : 'No skills match these filters.'}
         </p>
       ) : (
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-3.5 sm:grid-cols-2 xl:grid-cols-3">
           {visible.map((skill) => (
             <li
               key={skill.slug}
-              className="rounded-lg border border-zinc-200 bg-white p-4 transition-colors hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-zinc-600"
+              className="group relative flex cursor-pointer flex-col justify-between rounded-[10px] border border-hairline bg-canvas p-4 transition-colors hover:border-ink"
             >
-              <div className="mb-1.5 flex items-baseline justify-between gap-2">
-                <Link href={`/skills/${skill.slug}`} prefetch={false} className="font-mono text-sm font-semibold text-zinc-900 hover:underline dark:text-zinc-100">{skill.name}</Link>
-                {skill.stars != null && (
-                  <span className="shrink-0 font-mono text-[11px] text-amber-600 dark:text-amber-400">★ {skill.stars.toLocaleString()}</span>
-                )}
+              <div>
+                <div className="mb-1.5 flex items-baseline justify-between gap-2">
+                  <Link
+                    href={`/skills/${skill.slug}`}
+                    prefetch={false}
+                    className="text-[14px] font-semibold tracking-[-0.01em] text-ink after:absolute after:inset-0"
+                  >
+                    {skill.name}
+                  </Link>
+                  {skill.stars != null && (
+                    <span className="shrink-0 text-[10px] tracking-[0.5px] text-muted">
+                      ★ {skill.stars.toLocaleString()}
+                    </span>
+                  )}
+                </div>
+                <p className="mb-3.5 line-clamp-3 min-h-[3.75rem] text-[13px] leading-relaxed text-secondary">
+                  {skill.description}
+                </p>
               </div>
-              <p className="mb-3 line-clamp-3 min-h-[3.75rem] text-[13px] leading-relaxed text-zinc-600 dark:text-zinc-400">
-                {skill.description}
-              </p>
-              <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
-                {skill.featured && (
-                  <span className="rounded border border-amber-300 px-1.5 py-0.5 text-amber-700 dark:border-amber-500/40 dark:text-amber-300">Featured</span>
-                )}
-                {skill.sourceRepo ? (
-                  <span className="text-zinc-500 dark:text-zinc-500">{skill.sourceRepo}</span>
-                ) : (
-                  <span className="text-zinc-500 dark:text-zinc-500">Local Skill</span>
-                )}
-                {skill.hasScripts && (
-                  <span className="rounded border border-zinc-300 px-1.5 py-0.5 text-zinc-500 dark:border-zinc-700 dark:text-zinc-400">scripts/</span>
-                )}
-                {(skill.topics || []).map((topic) => (
-                  <span key={topic} className="rounded border border-zinc-300 px-1.5 py-0.5 text-zinc-500 dark:border-zinc-700 dark:text-zinc-400">{topic}</span>
-                ))}
+              <div className="flex items-center justify-between gap-3">
+                <span
+                  title={skill.sourceRepo || 'Local Skill'}
+                  className="min-w-0 flex-1 truncate text-[10px] uppercase tracking-[0.8px] text-muted"
+                >
+                  {skill.sourceRepo || 'Local Skill'}
+                </span>
+                <div className="flex shrink-0 items-center gap-1.5 whitespace-nowrap">
+                  {skill.featured && (
+                    <span className="rounded-full bg-inverted px-2 py-0.5 text-[10px] uppercase tracking-[0.8px] text-ink-inverted">
+                      Featured
+                    </span>
+                  )}
+                  {(skill.topics || []).slice(0, 1).map((t) => (
+                    <span
+                      key={t}
+                      title={t}
+                      className="rounded-full border border-hairline bg-elevated px-2.5 py-0.5 text-[10px] uppercase tracking-[0.6px] text-secondary"
+                    >
+                      {shortTopicLabel(t)}
+                    </span>
+                  ))}
+                  {skill.hasScripts && (
+                    <span className="rounded-full border border-strong px-2 py-0.5 text-[10px] uppercase tracking-[0.6px] text-ink">
+                      scripts/
+                    </span>
+                  )}
+                </div>
               </div>
             </li>
           ))}
         </ul>
       )}
-    </div>
+    </section>
   );
 }
