@@ -3,24 +3,30 @@
 import { useMemo, useState } from 'react';
 import { SEARCH_INPUT_ATTR } from '../lib/search-input';
 
+const CATEGORY_ORDER = ['UI Libraries', 'Design', 'AI', 'Dev Tools', 'Learning'];
+
 export default function ResourceCatalog({ resources }) {
   const [query, setQuery] = useState('');
-  const [topic, setTopic] = useState('');
+  const [category, setCategory] = useState('');
 
-  const topics = useMemo(
-    () => [...new Set(resources.flatMap((r) => r.topics || []))],
-    [resources],
-  );
+  const categories = useMemo(() => {
+    const present = new Set(resources.map((r) => r.category || r.topics?.[0]).filter(Boolean));
+    return [
+      ...CATEGORY_ORDER.filter((c) => present.has(c)),
+      ...[...present].filter((c) => !CATEGORY_ORDER.includes(c)),
+    ];
+  }, [resources]);
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
     return resources.filter((r) => {
-      if (topic && !(r.topics || []).includes(topic)) return false;
+      const itemCategory = r.category || r.topics?.[0] || '';
+      if (category && itemCategory !== category) return false;
       if (!q) return true;
-      const haystack = `${r.title} ${r.domain} ${r.note || ''} ${r.url}`.toLowerCase();
+      const haystack = `${r.title} ${r.domain} ${r.note || ''} ${r.url} ${itemCategory}`.toLowerCase();
       return q.split(/\s+/).every((w) => haystack.includes(w));
     });
-  }, [resources, query, topic]);
+  }, [resources, query, category]);
 
   return (
     <div className="space-y-4">
@@ -50,14 +56,14 @@ export default function ResourceCatalog({ resources }) {
           </kbd>
         </div>
         <select
-          aria-label="Filter resources by topic"
-          value={topic}
-          onChange={(e) => setTopic(e.target.value)}
+          aria-label="Filter resources by category"
+          value={category}
+          onChange={(e) => setCategory(e.target.value)}
           className="rounded-full border border-hairline bg-surface px-4 py-2.5 text-[13px] text-ink outline-none transition-colors focus:border-strong"
         >
-          <option value="">All topics</option>
-          {topics.map((t) => (
-            <option key={t} value={t}>{t}</option>
+          <option value="">All categories</option>
+          {categories.map((c) => (
+            <option key={c} value={c}>{c}</option>
           ))}
         </select>
       </div>
@@ -75,43 +81,43 @@ export default function ResourceCatalog({ resources }) {
           className="animate-enter divide-y divide-hairline overflow-hidden rounded-[14px] border border-hairline bg-surface"
           style={{ '--enter-delay': '0ms' }}
         >
-          {visible.map((r) => (
-            <li key={r.id} className="group relative flex cursor-pointer flex-wrap items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-canvas/60">
-              <div className="min-w-0 flex-1 space-y-1">
-                <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-                  <a
-                    href={r.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-[14px] font-semibold tracking-[-0.01em] text-ink after:absolute after:inset-0"
-                  >
-                    {r.title}
-                  </a>
-                  <span className="micro-label">{r.domain}</span>
-                  {r.featured && (
-                    <span className="rounded-full bg-inverted px-2 py-0.5 text-[10px] uppercase tracking-[0.8px] text-ink-inverted">
-                      Featured
+          {visible.map((r) => {
+            const pill = r.category || r.topics?.[0];
+            return (
+              <li key={r.id} className="group relative flex cursor-pointer flex-wrap items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-canvas/60">
+                <div className="min-w-0 flex-1 space-y-1">
+                  <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                    <a
+                      href={r.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-[14px] font-semibold tracking-[-0.01em] text-ink after:absolute after:inset-0"
+                    >
+                      {r.title}
+                    </a>
+                    <span className="micro-label">{r.domain}</span>
+                    {r.featured && (
+                      <span className="rounded-full bg-inverted px-2 py-0.5 text-[10px] uppercase tracking-[0.8px] text-ink-inverted">
+                        Featured
+                      </span>
+                    )}
+                  </div>
+                  {r.note && <p className="text-[13px] text-secondary">{r.note}</p>}
+                </div>
+
+                <div className="flex shrink-0 items-center gap-2">
+                  {pill && (
+                    <span className="rounded-full border border-hairline bg-elevated px-2.5 py-0.5 text-[10px] uppercase tracking-[0.6px] text-secondary">
+                      {pill}
                     </span>
                   )}
-                </div>
-                {r.note && <p className="text-[13px] text-secondary">{r.note}</p>}
-              </div>
-
-              <div className="flex shrink-0 items-center gap-2">
-                {(r.topics || []).map((t) => (
-                  <span
-                    key={t}
-                    className="rounded-full border border-hairline bg-elevated px-2.5 py-0.5 text-[10px] uppercase tracking-[0.6px] text-secondary"
-                  >
-                    {t}
+                  <span aria-hidden="true" className="text-[14px] text-muted">
+                    ↗
                   </span>
-                ))}
-                <span aria-hidden="true" className="text-[14px] text-muted">
-                  ↗
-                </span>
-              </div>
-            </li>
-          ))}
+                </div>
+              </li>
+            );
+          })}
         </ul>
       )}
     </div>

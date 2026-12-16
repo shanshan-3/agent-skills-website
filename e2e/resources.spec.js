@@ -10,7 +10,7 @@ test('resources page searches and filters by topic', async ({ page }) => {
   await expect(page.getByRole('link', { name: /DevDocs API Documentation/ })).toHaveCount(0);
 
   await page.getByLabel('Search resources').fill('');
-  await page.getByLabel('Filter resources by topic').selectOption('Mobile & Expo');
+  await page.getByLabel('Filter resources by category').selectOption('UI Libraries');
   await expect(page.getByRole('link', { name: /ra-ui/ })).toBeVisible();
   await expect(page.getByRole('link', { name: /DevDocs API Documentation/ })).toHaveCount(0);
 });

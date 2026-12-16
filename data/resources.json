@@ -13,7 +13,8 @@
       "featured": false,
       "folder": [
         "Bookmarks bar"
-      ]
+      ],
+      "category": "UI Libraries"
     },
     {
       "id": "www-ui-skills-com-library-ui-skills",
@@ -27,7 +28,8 @@
       "featured": false,
       "folder": [
         "Bookmarks bar"
-      ]
+      ],
+      "category": "UI Libraries"
     },
     {
       "id": "ui-shadcn-com-shadcn-ui-the-foundation-for-your-design-system",
@@ -41,7 +43,8 @@
       "featured": false,
       "folder": [
         "Bookmarks bar"
-      ]
+      ],
+      "category": "UI Libraries"
     },
     {
       "id": "daisyui-com-daisyui-tailwind-css-component-library",
@@ -55,7 +58,8 @@
       "featured": false,
       "folder": [
         "Bookmarks bar"
-      ]
+      ],
+      "category": "UI Libraries"
     },
     {
       "id": "reactbits-dev-react-bits-animated-ui-components-for-react",
@@ -69,7 +73,8 @@
       "featured": false,
       "folder": [
         "Bookmarks bar"
-      ]
+      ],
+      "category": "UI Libraries"
     },
     {
       "id": "21st-dev-react-components-templates-themes-12-000-crafted-ui-21st-21st",
@@ -83,7 +88,8 @@
       "featured": false,
       "folder": [
         "Bookmarks bar"
-      ]
+      ],
+      "category": "UI Libraries"
     },
     {
       "id": "tailwindcss-com-installing-tailwind-css-with-vite-tailwind-css",
@@ -97,7 +103,8 @@
       "featured": false,
       "folder": [
         "Bookmarks bar"
-      ]
+      ],
+      "category": "UI Libraries"
     },
     {
       "id": "molkit-prod-vercel-app-molkit-tools-learning-resources",
@@ -111,7 +118,8 @@
       "featured": false,
       "folder": [
         "Bookmarks bar"
-      ]
+      ],
+      "category": "Learning"
     },
     {
       "id": "cleverhumanizer-ai-clever-ai-humanizer-humanize-ai-100-free-unlimited-words",
@@ -125,7 +133,8 @@
       "featured": false,
       "folder": [
         "Bookmarks bar"
-      ]
+      ],
+      "category": "AI"
     },
     {
       "id": "devsheets-io-all-developer-cheat-sheets",
@@ -139,7 +148,8 @@
       "featured": false,
       "folder": [
         "Bookmarks bar"
-      ]
+      ],
+      "category": "Learning"
     },
     {
       "id": "nosignups-net-nosignups-open-source-tools-zero-bullsh-t",
@@ -153,7 +163,8 @@
       "featured": false,
       "folder": [
         "Bookmarks bar"
-      ]
+      ],
+      "category": "Dev Tools"
     },
     {
       "id": "htmlcheatsheet-com-free-online-interactive-html-cheat-sheet",
@@ -167,7 +178,8 @@
       "featured": false,
       "folder": [
         "Bookmarks bar"
-      ]
+      ],
+      "category": "Learning"
     },
     {
       "id": "scrimba-com-scrimba-course-roadmap",
@@ -181,7 +193,8 @@
       "featured": false,
       "folder": [
         "Bookmarks bar"
-      ]
+      ],
+      "category": "Learning"
     },
     {
       "id": "excalidraw-com-excalidraw-whiteboard",
@@ -195,7 +208,8 @@
       "featured": false,
       "folder": [
         "Bookmarks bar"
-      ]
+      ],
+      "category": "Dev Tools"
     },
     {
       "id": "huggingface-co-welcome-hugging-face",
@@ -209,7 +223,8 @@
       "featured": false,
       "folder": [
         "Bookmarks bar"
-      ]
+      ],
+      "category": "AI"
     },
     {
       "id": "solar-icons-vercel-app-solar-icons-solar-icons",
@@ -223,7 +238,8 @@
       "featured": false,
       "folder": [
         "Bookmarks bar"
-      ]
+      ],
+      "category": "Design"
     },
     {
       "id": "www-originkit-dev-originkit-free-animated-component-library-for-modern-websites",
@@ -237,7 +253,8 @@
       "featured": false,
       "folder": [
         "Bookmarks bar"
-      ]
+      ],
+      "category": "UI Libraries"
     },
     {
       "id": "beui-dev-animated-components-for-react-and-next-js-beui",
@@ -251,7 +268,8 @@
       "featured": false,
       "folder": [
         "Bookmarks bar"
-      ]
+      ],
+      "category": "UI Libraries"
     },
     {
       "id": "coddy-tech-learn-to-code-free-online-python-js-15-coddy-tech",
@@ -265,7 +283,8 @@
       "featured": false,
       "folder": [
         "Bookmarks bar"
-      ]
+      ],
+      "category": "Learning"
     },
     {
       "id": "quickref-me-quickref-me-quick-reference-cheat-sheet",
@@ -279,7 +298,8 @@
       "featured": false,
       "folder": [
         "Bookmarks bar"
-      ]
+      ],
+      "category": "Learning"
     },
     {
       "id": "ra-ui-com-ra-ui-react-native-component-library",
@@ -294,7 +314,8 @@
       "featured": false,
       "folder": [
         "Bookmarks bar"
-      ]
+      ],
+      "category": "UI Libraries"
     },
     {
       "id": "icons8-com-icons8-icons-illustrations-and-3d-for-designers-and-ai-agents",
@@ -308,7 +329,8 @@
       "featured": false,
       "folder": [
         "Bookmarks bar"
-      ]
+      ],
+      "category": "Design"
     },
     {
       "id": "tabler-io-tabler-icons-6200-free-vector-icons-for-web-design",
@@ -322,7 +344,8 @@
       "featured": false,
       "folder": [
         "Bookmarks bar"
-      ]
+      ],
+      "category": "Design"
     },
     {
       "id": "storyset-com-storyset-customize-animate-and-download-illustration-for-free",
@@ -336,7 +359,8 @@
       "featured": false,
       "folder": [
         "Bookmarks bar"
-      ]
+      ],
+      "category": "Design"
     },
     {
       "id": "devdocs-io-devdocs-api-documentation",
@@ -350,7 +374,8 @@
       "featured": false,
       "folder": [
         "Bookmarks bar"
-      ]
+      ],
+      "category": "Learning"
     },
     {
       "id": "expokit-in-react-native-ui-kit-for-expo-docs-expokit",
@@ -365,7 +390,8 @@
       "featured": false,
       "folder": [
         "Bookmarks bar"
-      ]
+      ],
+      "category": "UI Libraries"
     },
     {
       "id": "git-wrapped-com-github-wrapped-2026-your-year-in-code-on-github",
@@ -379,7 +405,8 @@
       "featured": false,
       "folder": [
         "Bookmarks bar"
-      ]
+      ],
+      "category": "Dev Tools"
     },
     {
       "id": "aiuxplayground-com-ai-ux-playground-design-patterns-teardowns-prompts-skills",
@@ -393,7 +420,8 @@
       "featured": false,
       "folder": [
         "Bookmarks bar"
-      ]
+      ],
+      "category": "Design"
     },
     {
       "id": "jellykit-dev-jellykit-site-500-free-online-tools-no-upload",
@@ -407,7 +435,8 @@
       "featured": false,
       "folder": [
         "Bookmarks bar"
-      ]
+      ],
+      "category": "Dev Tools"
     },
     {
       "id": "odin-lang-org-odin-programming-language",
@@ -421,7 +450,8 @@
       "featured": false,
       "folder": [
         "Bookmarks bar"
-      ]
+      ],
+      "category": "Learning"
     },
     {
       "id": "llmrun-dev-can-i-run-this-llm-ai-model-hardware-checker-llmrun",
@@ -435,7 +465,8 @@
       "featured": false,
       "folder": [
         "Bookmarks bar"
-      ]
+      ],
+      "category": "AI"
     },
     {
       "id": "designmd-app-design-md-library-759-design-systems-for-ai-agents",
@@ -449,7 +480,8 @@
       "featured": false,
       "folder": [
         "Bookmarks bar"
-      ]
+      ],
+      "category": "AI"
     },
     {
       "id": "uwd-generosomm-dev-universal-web-dev-a-free-website-skill-for-ai-coding-tools",
@@ -463,7 +495,8 @@
       "featured": false,
       "folder": [
         "Bookmarks bar"
-      ]
+      ],
+      "category": "AI"
     },
     {
       "id": "www-ui-skills-com-animated-sprites-skill-elithrar-ui-skills",
@@ -477,7 +510,8 @@
       "featured": false,
       "folder": [
         "Bookmarks bar"
-      ]
+      ],
+      "category": "Design"
     },
     {
       "id": "shipbits-dev-shipbits-open-source-react-ui-components",
@@ -491,7 +525,8 @@
       "featured": false,
       "folder": [
         "Bookmarks bar"
-      ]
+      ],
+      "category": "UI Libraries"
     },
     {
       "id": "getdesign-md-design-md-pro-build-websites-visually-with-ai-getdesign-md",
@@ -505,7 +540,8 @@
       "featured": false,
       "folder": [
         "Bookmarks bar"
-      ]
+      ],
+      "category": "AI"
     },
     {
       "id": "quillbot-com-paraphrasing-tool-quillbot-ai",
@@ -517,7 +553,8 @@
       ],
       "note": "",
       "featured": false,
-      "folder": []
+      "folder": [],
+      "category": "AI"
     },
     {
       "id": "www-perplexity-ai-perplexity-ai",
@@ -529,7 +566,8 @@
       ],
       "note": "",
       "featured": false,
-      "folder": []
+      "folder": [],
+      "category": "AI"
     },
     {
       "id": "horizonx-so-web-design-inspiration",
@@ -543,7 +581,8 @@
       "featured": false,
       "folder": [
         "Curated"
-      ]
+      ],
+      "category": "Design"
     },
     {
       "id": "styles-refero-design-ui-design-styles",
@@ -557,7 +596,8 @@
       "featured": false,
       "folder": [
         "Curated"
-      ]
+      ],
+      "category": "Design"
     },
     {
       "id": "www-designindex-xyz-design-inspo",
@@ -571,7 +611,8 @@
       "featured": false,
       "folder": [
         "Curated"
-      ]
+      ],
+      "category": "Design"
     },
     {
       "id": "saaspo-com-saas-website-inspiration",
@@ -585,7 +626,8 @@
       "featured": false,
       "folder": [
         "Curated"
-      ]
+      ],
+      "category": "Design"
     },
     {
       "id": "motionsites-ai-motion-website-inspiration",
@@ -599,7 +641,8 @@
       "featured": false,
       "folder": [
         "Curated"
-      ]
+      ],
+      "category": "Design"
     },
     {
       "id": "www-designprompts-dev-design-prompts",
@@ -613,7 +656,8 @@
       "featured": false,
       "folder": [
         "Curated"
-      ]
+      ],
+      "category": "AI"
     },
     {
       "id": "mobbin-com-mobile-web-design-reference",
@@ -627,7 +671,8 @@
       "featured": false,
       "folder": [
         "Curated"
-      ]
+      ],
+      "category": "Design"
     },
     {
       "id": "www-footer-design-website-footer-inspiration",
@@ -641,7 +686,8 @@
       "featured": false,
       "folder": [
         "Curated"
-      ]
+      ],
+      "category": "Design"
     },
     {
       "id": "uiverse-io-open-source-ui-elements",
@@ -655,7 +701,8 @@
       "featured": false,
       "folder": [
         "Curated"
-      ]
+      ],
+      "category": "UI Libraries"
     },
     {
       "id": "ui-watermelon-sh-watermelon-ui",
@@ -669,7 +716,8 @@
       "featured": false,
       "folder": [
         "Curated"
-      ]
+      ],
+      "category": "UI Libraries"
     }
   ]
 }
