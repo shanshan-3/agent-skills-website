@@ -3,6 +3,7 @@ import { Doto, Geist_Mono, Pixelify_Sans } from 'next/font/google';
 import './globals.css';
 import Sidebar from '../components/Sidebar';
 import SearchShortcut from '../components/SearchShortcut';
+import SmoothScroll from '../components/SmoothScroll';
 import { getPacks, getResources, loadSkills } from '../lib/catalog';
 
 const geist = localFont({
@@ -51,6 +52,7 @@ export default function RootLayout({ children }) {
       className={`${geist.variable} ${geistMono.variable} ${pixelify.variable} ${doto.variable}`}
     >
       <body className="min-h-screen bg-canvas font-sans text-ink antialiased">
+        <SmoothScroll />
         <SearchShortcut />
         <div className="mx-auto flex min-h-screen max-w-[1440px] flex-col gap-5 p-4 sm:p-5 lg:flex-row">
           <Sidebar counts={counts} />

@@ -31,7 +31,7 @@ export default function FileExplorer({ files, contents, defaultBody }) {
         <div className="flex items-center justify-between border-b border-hairline px-4 py-3">
           <p className="micro-label">Files ({files.length})</p>
         </div>
-        <ul className="max-h-[420px] divide-y divide-hairline/60 overflow-y-auto">
+        <ul data-lenis-prevent className="max-h-[420px] divide-y divide-hairline/60 overflow-y-auto">
           {files.map((file) => {
             const active = selected === file;
             return (
@@ -62,6 +62,7 @@ export default function FileExplorer({ files, contents, defaultBody }) {
       >
         <div className="relative">
           <div
+            data-lenis-prevent={expanded || undefined}
             className={`px-6 py-6 sm:px-7 ${
               !isLong
                 ? ''
