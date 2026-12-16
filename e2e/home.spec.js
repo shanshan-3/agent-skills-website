@@ -2,13 +2,11 @@ const { test, expect } = require('@playwright/test');
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/');
-  await page.evaluate(() => localStorage.clear());
-  await page.reload();
 });
 
-test('catalog home renders skills dark-first', async ({ page }) => {
-  await expect(page.getByRole('heading', { name: /Agent Skills, curated/ })).toBeVisible();
-  await expect(page.locator('html')).toHaveClass(/dark/);
+test('catalog home renders skills in light-only canvas', async ({ page }) => {
+  await expect(page.getByRole('heading', { name: 'Agent Skills', exact: true })).toBeVisible();
+  await expect(page.locator('html')).not.toHaveClass(/dark/);
   await expect(page.getByText(/^\d+ skills$/)).toBeVisible();
 });
 
@@ -43,13 +41,4 @@ test('pack filter narrows catalog and combines with search', async ({ page }) =>
   await page.getByLabel('Filter by topic').selectOption('');
   await expect(page.getByText('antislop', { exact: true })).toBeVisible();
   await expect(page.getByText('prototype', { exact: true })).toBeVisible();
-});
-
-test('theme toggle persists across reload', async ({ page }) => {
-  await page.getByRole('button', { name: 'Switch to light mode' }).click();
-  await expect(page.locator('html')).not.toHaveClass(/dark/);
-  await page.reload();
-  await expect(page.locator('html')).not.toHaveClass(/dark/);
-  await page.getByRole('button', { name: 'Switch to dark mode' }).click();
-  await expect(page.locator('html')).toHaveClass(/dark/);
 });

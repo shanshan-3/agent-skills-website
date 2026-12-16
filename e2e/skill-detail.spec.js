@@ -32,7 +32,7 @@ test('file tree previews bundled markdown files', async ({ page }) => {
   await page.getByRole('button', { name: 'RECIPES.md', exact: true }).click();
   await expect(page.getByText('Expo Animation Recipes')).toBeVisible();
   await page.getByRole('button', { name: 'SKILL.md', exact: true }).click();
-  await expect(page.locator('aside').getByText('Building Animations in Expo')).toBeVisible();
+  await expect(page.getByRole('region', { name: 'File preview' }).getByText('Building Animations in Expo')).toBeVisible();
 });
 
 test('companion markdown preview keeps its frontmatter; only SKILL.md is stripped', async ({ page }) => {
@@ -47,8 +47,10 @@ test('local skill falls back to well-known install URL and warns about scripts',
   await expect(page.getByText(/includes executable/)).toBeVisible();
 });
 
-test('frontmatter metadata is rendered', async ({ page }) => {
+test('spec table renders Compatibility, Source, and Files only', async ({ page }) => {
   await page.goto('/skills/skills/antislop');
-  await expect(page.getByText('Allowed tools')).toBeVisible();
-  await expect(page.getByText('Read, Write, Edit, Glob, Grep')).toBeVisible();
+  await expect(page.getByText('Compatibility')).toBeVisible();
+  await expect(page.getByText('Claude · Cursor · Codex · AGY')).toBeVisible();
+  await expect(page.getByText('Allowed tools')).toHaveCount(0);
+  await expect(page.getByText('Metadata')).toHaveCount(0);
 });
