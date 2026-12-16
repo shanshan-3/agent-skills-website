@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T13:15:23.491Z",
+  "generatedAt": "2026-12-16T14:59:09.889Z",
   "resources": [
     {
       "id": "headlessui-com-headless-ui-unstyled-fully-accessible-ui-components",
@@ -530,6 +530,146 @@
       "note": "",
       "featured": false,
       "folder": []
+    },
+    {
+      "id": "horizonx-so-web-design-inspiration",
+      "title": "HorizonX — Web Design & UI Inspiration",
+      "url": "https://horizonx.so/",
+      "domain": "horizonx.so",
+      "topics": [
+        "UI & Design"
+      ],
+      "note": "",
+      "featured": false,
+      "folder": [
+        "Curated"
+      ]
+    },
+    {
+      "id": "styles-refero-design-ui-design-styles",
+      "title": "Refero Styles — Curated UI Design Styles",
+      "url": "https://styles.refero.design/",
+      "domain": "styles.refero.design",
+      "topics": [
+        "UI & Design"
+      ],
+      "note": "",
+      "featured": false,
+      "folder": [
+        "Curated"
+      ]
+    },
+    {
+      "id": "www-designindex-xyz-design-inspo",
+      "title": "Design Index — Curated Design Inspiration",
+      "url": "https://www.designindex.xyz/design-inspo",
+      "domain": "www.designindex.xyz",
+      "topics": [
+        "UI & Design"
+      ],
+      "note": "",
+      "featured": false,
+      "folder": [
+        "Curated"
+      ]
+    },
+    {
+      "id": "saaspo-com-saas-website-inspiration",
+      "title": "SaaSpo — Curated SaaS Website Inspiration",
+      "url": "https://saaspo.com/",
+      "domain": "saaspo.com",
+      "topics": [
+        "UI & Design"
+      ],
+      "note": "",
+      "featured": false,
+      "folder": [
+        "Curated"
+      ]
+    },
+    {
+      "id": "motionsites-ai-motion-website-inspiration",
+      "title": "MotionSites — Motion & Animated Website Inspiration",
+      "url": "https://motionsites.ai/",
+      "domain": "motionsites.ai",
+      "topics": [
+        "UI & Design"
+      ],
+      "note": "",
+      "featured": false,
+      "folder": [
+        "Curated"
+      ]
+    },
+    {
+      "id": "www-designprompts-dev-design-prompts",
+      "title": "Design Prompts — UI Design Prompts for AI",
+      "url": "https://www.designprompts.dev/",
+      "domain": "www.designprompts.dev",
+      "topics": [
+        "UI & Design"
+      ],
+      "note": "",
+      "featured": false,
+      "folder": [
+        "Curated"
+      ]
+    },
+    {
+      "id": "mobbin-com-mobile-web-design-reference",
+      "title": "Mobbin — Mobile & Web UI Design Reference Library",
+      "url": "https://mobbin.com/",
+      "domain": "mobbin.com",
+      "topics": [
+        "UI & Design"
+      ],
+      "note": "",
+      "featured": false,
+      "folder": [
+        "Curated"
+      ]
+    },
+    {
+      "id": "www-footer-design-website-footer-inspiration",
+      "title": "Footer Design — Curated Website Footer Inspiration",
+      "url": "https://www.footer.design/",
+      "domain": "www.footer.design",
+      "topics": [
+        "UI & Design"
+      ],
+      "note": "",
+      "featured": false,
+      "folder": [
+        "Curated"
+      ]
+    },
+    {
+      "id": "uiverse-io-open-source-ui-elements",
+      "title": "Uiverse — Open-Source UI Elements in CSS & Tailwind",
+      "url": "https://uiverse.io/",
+      "domain": "uiverse.io",
+      "topics": [
+        "UI & Design"
+      ],
+      "note": "",
+      "featured": false,
+      "folder": [
+        "Curated"
+      ]
+    },
+    {
+      "id": "ui-watermelon-sh-watermelon-ui",
+      "title": "Watermelon UI — Component Library",
+      "url": "https://ui.watermelon.sh/home",
+      "domain": "ui.watermelon.sh",
+      "topics": [
+        "UI & Design"
+      ],
+      "note": "",
+      "featured": false,
+      "folder": [
+        "Curated"
+      ]
     }
   ]
 }
