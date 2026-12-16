@@ -33,7 +33,6 @@ export default function Catalog({ skills, topics = [], repos = [], packs = [] })
   const [topic, setTopic] = useState('');
   const [repo, setRepo] = useState('');
   const [pack, setPack] = useState('');
-  const [featuredOnly, setFeaturedOnly] = useState(false);
 
   const packSkillSlugs = useMemo(
     () => (pack ? new Set((packs.find((p) => p.slug === pack) || {}).skillSlugs || []) : null),
@@ -47,10 +46,9 @@ export default function Catalog({ skills, topics = [], repos = [], packs = [] })
       if (topic && !(s.topics || []).some((t) => slugifyTopic(t) === topic)) return false;
       if (repo && s.sourceRepo !== repo) return false;
       if (packSkillSlugs && !packSkillSlugs.has(s.slug)) return false;
-      if (featuredOnly && !s.featured) return false;
       return true;
     });
-  }, [skills, query, topic, repo, packSkillSlugs, featuredOnly]);
+  }, [skills, query, topic, repo, packSkillSlugs]);
 
   return (
     <section
@@ -102,18 +100,6 @@ export default function Catalog({ skills, topics = [], repos = [], packs = [] })
               <option key={p.slug} value={p.slug}>{p.title}</option>
             ))}
           </select>
-          <button
-            type="button"
-            aria-pressed={featuredOnly}
-            onClick={() => setFeaturedOnly((v) => !v)}
-            className={`pressable rounded-lg border px-3 py-1.5 text-[12px] ${
-              featuredOnly
-                ? 'border-inverted bg-inverted text-ink-inverted'
-                : 'border-hairline bg-canvas text-secondary hover:border-strong hover:text-ink'
-            }`}
-          >
-            Featured
-          </button>
         </div>
 
         <p className="micro-label">
@@ -159,11 +145,6 @@ export default function Catalog({ skills, topics = [], repos = [], packs = [] })
                   {skill.sourceRepo || 'Local Skill'}
                 </span>
                 <div className="flex shrink-0 items-center gap-1.5 whitespace-nowrap">
-                  {skill.featured && (
-                    <span className="rounded-full bg-inverted px-2 py-0.5 text-[10px] uppercase tracking-[0.8px] text-ink-inverted">
-                      Featured
-                    </span>
-                  )}
                   {(skill.topics || []).slice(0, 1).map((t) => (
                     <span
                       key={t}

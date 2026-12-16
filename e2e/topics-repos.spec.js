@@ -1,6 +1,6 @@
 const { test, expect } = require('@playwright/test');
 
-test('homepage filters by topic, source repo, and featured', async ({ page }) => {
+test('homepage filters by topic and source repo', async ({ page }) => {
   await page.goto('/');
   await page.getByLabel('Filter by topic').selectOption('mobile-expo');
   await expect(page.getByRole('link', { name: 'animate-expo' })).toBeVisible();
@@ -10,11 +10,6 @@ test('homepage filters by topic, source repo, and featured', async ({ page }) =>
   await page.getByLabel('Filter by source repo').selectOption('emilkowalski/skills');
   await expect(page.getByRole('link', { name: 'mobile-native' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'design', exact: true })).toHaveCount(0);
-
-  await page.getByLabel('Filter by source repo').selectOption('');
-  await page.getByRole('button', { name: 'Featured' }).click();
-  await expect(page.getByText(/^\d+ skills$/)).toHaveText('0 skills');
-  await expect(page.getByText('No skills match these filters.')).toBeVisible();
 });
 
 test('topic directory navigates to a topic page', async ({ page }) => {
