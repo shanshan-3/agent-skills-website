@@ -2,7 +2,52 @@
 
 import { useState } from 'react';
 
-export default function CopyButton({ text, label = 'Copy', ariaLabel }) {
+function CopyIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect
+        x="9"
+        y="9"
+        width="13"
+        height="13"
+        rx="2"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function CheckIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <polyline
+        points="20 6 9 17 4 12"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export default function CopyButton({
+  text,
+  label = 'Copy',
+  ariaLabel,
+  variant = 'secondary',
+  iconOnly = false,
+}) {
   const [done, setDone] = useState(false);
 
   async function copy() {
@@ -20,14 +65,36 @@ export default function CopyButton({ text, label = 'Copy', ariaLabel }) {
     setTimeout(() => setDone(false), 1500);
   }
 
+  const base = iconOnly
+    ? 'pressable inline-flex shrink-0 items-center justify-center border'
+    : 'pressable shrink-0 rounded-full border px-3 py-1.5 text-[10px] uppercase tracking-[1px]';
+
+  const iconShape =
+    variant === 'inverted-subtle' ? 'rounded-[6px] p-1.5' : 'rounded-full px-2 py-1.5';
+
+  const styles =
+    variant === 'primary'
+      ? 'border-inverted bg-inverted text-ink-inverted hover:opacity-90'
+      : variant === 'inverted-subtle'
+        ? 'border-[#3f3f46] bg-[#18181b] text-ink-inverted hover:border-zinc-500'
+        : 'border-hairline bg-elevated text-secondary hover:border-strong hover:text-ink';
+
   return (
     <button
       type="button"
       onClick={copy}
       aria-label={ariaLabel || label}
-      className="shrink-0 rounded-md border border-zinc-300 px-2.5 py-1 font-mono text-[11px] uppercase tracking-wide text-zinc-600 hover:border-zinc-500 hover:text-zinc-900 dark:border-zinc-700 dark:text-zinc-300 dark:hover:border-zinc-500 dark:hover:text-zinc-100"
+      title={done ? 'Copied' : ariaLabel || label}
+      className={`${base} ${iconOnly ? iconShape : ''} ${styles}`}
     >
-      {done ? 'Copied' : label}
+      {iconOnly ? (
+        <>
+          {done ? <CheckIcon /> : <CopyIcon />}
+          <span className="sr-only">{done ? 'Copied' : label}</span>
+        </>
+      ) : (
+        done ? 'Copied' : label
+      )}
     </button>
   );
 }
