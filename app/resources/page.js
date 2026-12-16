@@ -1,17 +1,21 @@
 import { getResources } from '../../lib/catalog';
 import ResourceCatalog from '../../components/ResourceCatalog';
 
-export const metadata = { title: 'Resources — shanshan-3 agent-skills' };
+export const metadata = { title: 'Resources — shanshan / toolkit' };
 
 export default function ResourcesPage() {
   const resources = getResources();
   return (
-    <>
-      <h1 className="mb-2 text-2xl font-semibold tracking-tight">Resources</h1>
-      <p className="mb-6 max-w-2xl text-sm text-zinc-600 dark:text-zinc-400">
-        Developer Resources worth keeping, imported from Chrome bookmarks and classified by topic.
-      </p>
+    <div className="space-y-5">
+      <div>
+        <h1 className="text-[30px] font-medium leading-[42px] tracking-[-0.9px] text-ink sm:text-[36px]">
+          Resources
+        </h1>
+        <p className="mt-1 max-w-2xl text-[13px] leading-[20px] text-muted">
+          Tools, docs, and design references I keep coming back to.
+        </p>
+      </div>
       <ResourceCatalog resources={resources} />
-    </>
+    </div>
   );
 }

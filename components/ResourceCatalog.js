@@ -23,21 +23,37 @@ export default function ResourceCatalog({ resources }) {
   }, [resources, query, topic]);
 
   return (
-    <div>
-      <div className="mb-4 flex flex-wrap gap-2">
-        <input
-          {...{ [SEARCH_INPUT_ATTR]: true }}
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search resources by title, domain, or note…"
-          aria-label="Search resources"
-          className="min-w-56 flex-1 rounded-lg border border-zinc-300 bg-white px-4 py-2.5 font-mono text-sm text-zinc-900 placeholder-zinc-400 outline-none focus:border-zinc-600 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 dark:placeholder-zinc-600 dark:focus:border-zinc-500"
-        />
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center gap-3">
+        <div className="relative min-w-56 flex-1">
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+            className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted"
+          >
+            <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="2" />
+            <path d="m20 20-3.5-3.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          </svg>
+          <input
+            {...{ [SEARCH_INPUT_ATTR]: true }}
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search resources by title, domain, or note…"
+            aria-label="Search resources"
+            className="w-full rounded-full border border-hairline bg-surface py-2.5 pl-10 pr-10 text-[13px] text-ink placeholder-muted outline-none transition-colors focus:border-strong"
+          />
+          <kbd className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[10px] uppercase tracking-[1px] text-muted">
+            /
+          </kbd>
+        </div>
         <select
           aria-label="Filter resources by topic"
           value={topic}
           onChange={(e) => setTopic(e.target.value)}
-          className="rounded-md border border-zinc-300 bg-white px-2 py-1.5 font-mono text-[12px] text-zinc-700 outline-none focus:border-zinc-500 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:focus:border-zinc-500"
+          className="rounded-full border border-hairline bg-surface px-4 py-2.5 text-[13px] text-ink outline-none transition-colors focus:border-strong"
         >
           <option value="">All topics</option>
           {topics.map((t) => (
@@ -46,32 +62,53 @@ export default function ResourceCatalog({ resources }) {
         </select>
       </div>
 
-      <p className="mb-4 font-mono text-[11px] uppercase tracking-wide text-zinc-500">
+      <p className="micro-label">
         {visible.length} {visible.length === 1 ? 'resource' : 'resources'}
       </p>
 
       {visible.length === 0 ? (
-        <p className="rounded-lg border border-dashed border-zinc-300 p-10 text-center text-sm text-zinc-500 dark:border-zinc-800">
+        <p className="rounded-[14px] border border-dashed border-hairline bg-surface p-10 text-center text-[13px] text-muted">
           No resources match these filters.
         </p>
       ) : (
-        <ul className="divide-y divide-zinc-200 rounded-lg border border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
+        <ul
+          className="animate-enter divide-y divide-hairline overflow-hidden rounded-[14px] border border-hairline bg-surface"
+          style={{ '--enter-delay': '0ms' }}
+        >
           {visible.map((r) => (
-            <li key={r.id} className="px-4 py-3">
-              <div className="mb-0.5 flex flex-wrap items-baseline gap-x-3">
-                <a href={r.url} target="_blank" rel="noreferrer" className="font-mono text-sm font-semibold hover:underline">
-                  {r.title}
-                </a>
-                <span className="font-mono text-[11px] text-zinc-500">{r.domain}</span>
-                {r.featured && (
-                  <span className="rounded border border-amber-300 px-1.5 py-0.5 font-mono text-[11px] text-amber-700 dark:border-amber-500/40 dark:text-amber-300">Featured</span>
-                )}
+            <li key={r.id} className="group relative flex cursor-pointer flex-wrap items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-canvas/60">
+              <div className="min-w-0 flex-1 space-y-1">
+                <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                  <a
+                    href={r.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-[14px] font-semibold tracking-[-0.01em] text-ink after:absolute after:inset-0"
+                  >
+                    {r.title}
+                  </a>
+                  <span className="micro-label">{r.domain}</span>
+                  {r.featured && (
+                    <span className="rounded-full bg-inverted px-2 py-0.5 text-[10px] uppercase tracking-[0.8px] text-ink-inverted">
+                      Featured
+                    </span>
+                  )}
+                </div>
+                {r.note && <p className="text-[13px] text-secondary">{r.note}</p>}
               </div>
-              {r.note && <p className="mb-1 text-[13px] text-zinc-600 dark:text-zinc-400">{r.note}</p>}
-              <div className="flex flex-wrap gap-1.5 font-mono text-[11px] text-zinc-500">
+
+              <div className="flex shrink-0 items-center gap-2">
                 {(r.topics || []).map((t) => (
-                  <span key={t} className="rounded border border-zinc-300 px-1.5 py-0.5 dark:border-zinc-700">{t}</span>
+                  <span
+                    key={t}
+                    className="rounded-full border border-hairline bg-elevated px-2.5 py-0.5 text-[10px] uppercase tracking-[0.6px] text-secondary"
+                  >
+                    {t}
+                  </span>
                 ))}
+                <span aria-hidden="true" className="text-[14px] text-muted">
+                  ↗
+                </span>
               </div>
             </li>
           ))}
