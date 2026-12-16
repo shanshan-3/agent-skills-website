@@ -1,35 +1,63 @@
-import Link from 'next/link';
+import localFont from 'next/font/local';
+import { Doto, Geist_Mono, Pixelify_Sans } from 'next/font/google';
 import './globals.css';
-import ThemeToggle from '../components/ThemeToggle';
+import Sidebar from '../components/Sidebar';
 import SearchShortcut from '../components/SearchShortcut';
+import { getPacks, getResources, loadSkills } from '../lib/catalog';
+
+const geist = localFont({
+  src: './fonts/Geist.woff2',
+  weight: '100 900',
+  variable: '--font-geist',
+  display: 'swap',
+});
+
+const geistMono = Geist_Mono({
+  subsets: ['latin'],
+  weight: ['400'],
+  variable: '--font-geist-mono',
+  display: 'swap',
+});
+
+const pixelify = Pixelify_Sans({
+  subsets: ['latin'],
+  weight: ['700'],
+  variable: '--font-pixel',
+  display: 'swap',
+});
+
+const doto = Doto({
+  subsets: ['latin'],
+  weight: ['700'],
+  variable: '--font-doto',
+  display: 'swap',
+});
 
 export const metadata = {
-  title: 'shanshan-3 — Agent Skills',
-  description: 'Curated Agent Skills showcase and catalog.',
+  title: 'shanshan / toolkit — Agent Skills',
+  description: 'Agent skills I actually use — read the source, check the files, install with one command.',
 };
 
-const themeInit = `try{var t=localStorage.getItem('theme');if(t==='light'){document.documentElement.classList.remove('dark')}else{document.documentElement.classList.add('dark')}}catch(e){}`;
-
 export default function RootLayout({ children }) {
+  const counts = {
+    skills: loadSkills().length,
+    packs: getPacks().length,
+    resources: getResources().length,
+  };
+
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
-      <body className="min-h-screen bg-zinc-50 font-sans text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100">
-        <script dangerouslySetInnerHTML={{ __html: themeInit }} />
+    <html
+      lang="en"
+      className={`${geist.variable} ${geistMono.variable} ${pixelify.variable} ${doto.variable}`}
+    >
+      <body className="min-h-screen bg-canvas font-sans text-ink antialiased">
         <SearchShortcut />
-        <header className="border-b border-zinc-200 dark:border-zinc-900">
-          <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
-            <Link href="/" prefetch={false} className="font-mono text-sm font-semibold tracking-tight">
-              shanshan-3 <span className="font-normal text-zinc-500 dark:text-zinc-500">/ agent-skills</span>
-            </Link>
-            <nav className="flex items-center gap-4">
-              <Link href="/packs" prefetch={false} className="font-mono text-[12px] text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100">Packs</Link>
-              <Link href="/topic" prefetch={false} className="font-mono text-[12px] text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100">Topics</Link>
-              <Link href="/resources" prefetch={false} className="font-mono text-[12px] text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100">Resources</Link>
-              <ThemeToggle />
-            </nav>
+        <div className="mx-auto flex min-h-screen max-w-[1440px] flex-col gap-5 p-4 sm:p-5 lg:flex-row">
+          <Sidebar counts={counts} />
+          <div className="min-w-0 flex-1 px-1 pt-1 sm:px-3 lg:pt-3">
+            <main className="pb-12">{children}</main>
           </div>
-        </header>
-        <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">{children}</main>
+        </div>
       </body>
     </html>
   );
