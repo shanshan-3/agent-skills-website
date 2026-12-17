@@ -55,17 +55,29 @@ export default function ResourceCatalog({ resources }) {
             /
           </kbd>
         </div>
-        <select
-          aria-label="Filter resources by category"
-          value={category}
-          onChange={(e) => setCategory(e.target.value)}
-          className="rounded-full border border-hairline bg-surface px-4 py-2.5 text-[13px] text-ink outline-none transition-colors focus:border-strong"
-        >
-          <option value="">All categories</option>
-          {categories.map((c) => (
-            <option key={c} value={c}>{c}</option>
-          ))}
-        </select>
+        <div className="relative w-full sm:w-auto">
+          <select
+            aria-label="Filter resources by category"
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+            className="w-full appearance-none truncate rounded-full border border-hairline bg-surface py-2.5 pl-4 pr-9 text-[13px] text-ink outline-none transition-colors focus:border-strong sm:w-auto"
+          >
+            <option value="">All categories</option>
+            {categories.map((c) => (
+              <option key={c} value={c}>{c}</option>
+            ))}
+          </select>
+          <svg
+            width="13"
+            height="13"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+            className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-muted"
+          >
+            <path d="m6 9 6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </div>
       </div>
 
       <p className="micro-label">

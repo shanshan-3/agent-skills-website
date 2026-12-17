@@ -84,7 +84,7 @@ export default async function SkillPage({ params }) {
               </span>
             )}
             {skill.stars != null && (
-              <span className="rounded-full border border-hairline bg-elevated px-2.5 py-0.5 text-[11px] text-secondary">
+              <span className="rounded-full border border-hairline bg-elevated px-2.5 py-0.5 text-[11px] text-amber-600">
                 ★ {skill.stars.toLocaleString()}
               </span>
             )}
@@ -120,15 +120,19 @@ export default async function SkillPage({ params }) {
       )}
 
       <div
-        className="animate-enter flex flex-wrap items-center gap-2.5 rounded-[12px] border border-strong bg-surface px-[18px] py-3"
+        className="animate-enter flex flex-col gap-2.5 rounded-[12px] border border-strong bg-surface px-4 py-3 md:flex-row md:items-center md:px-[18px]"
         style={{ '--enter-delay': '30ms' }}
       >
-        <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-[12.5px] leading-[18px] text-ink">
-          $ {command}
-        </code>
-        <CopyButton text={command} label="Copy" ariaLabel="Copy install command" variant="primary" iconOnly />
-        <CopyButton text={skillMd} label="Copy SKILL.md" ariaLabel="Copy SKILL.md" />
-        <DownloadButton raw={skillMd} />
+        <div className="flex min-w-0 flex-1 items-center gap-2.5">
+          <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-[12.5px] leading-[18px] text-ink">
+            $ {command}
+          </code>
+          <CopyButton text={command} label="Copy" ariaLabel="Copy install command" variant="primary" iconOnly />
+        </div>
+        <div className="flex flex-wrap items-center gap-2 border-t border-hairline pt-2.5 md:shrink-0 md:border-t-0 md:pt-0">
+          <CopyButton text={skillMd} label="Copy SKILL.md" ariaLabel="Copy SKILL.md" />
+          <DownloadButton raw={skillMd} />
+        </div>
       </div>
 
       <FileExplorer

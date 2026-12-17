@@ -6,7 +6,32 @@ import { slugifyTopic } from '../lib/topics';
 import { SEARCH_INPUT_ATTR } from '../lib/search-input';
 
 const selectClass =
-  'rounded-lg border border-hairline bg-canvas px-3 py-1.5 text-[12px] text-secondary outline-none transition-colors focus:border-strong';
+  'w-full min-w-0 appearance-none truncate rounded-lg border border-hairline bg-canvas py-2 pl-3 pr-8 text-[13px] text-secondary outline-none transition-colors focus:border-strong sm:w-auto sm:py-1.5 sm:text-[12px]';
+
+function FilterSelect({ ariaLabel, value, onChange, wrapperClassName = '', children }) {
+  return (
+    <div className={`relative min-w-0 ${wrapperClassName}`}>
+      <select
+        aria-label={ariaLabel}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className={selectClass}
+      >
+        {children}
+      </select>
+      <svg
+        width="13"
+        height="13"
+        viewBox="0 0 24 24"
+        fill="none"
+        aria-hidden="true"
+        className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-muted"
+      >
+        <path d="m6 9 6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </div>
+  );
+}
 
 const SHORT_TOPIC_LABELS = {
   'Engineering Workflow': 'Engineering',
@@ -80,31 +105,51 @@ export default function Catalog({ skills, topics = [], repos = [], packs = [] })
         </kbd>
       </div>
 
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <select aria-label="Filter by topic" value={topic} onChange={(e) => setTopic(e.target.value)} className={selectClass}>
+      <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+        <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center">
+          <FilterSelect ariaLabel="Filter by topic" value={topic} onChange={setTopic}>
             <option value="">All topics</option>
             {topics.map((t) => (
               <option key={t.slug} value={t.slug}>{t.title}</option>
             ))}
-          </select>
-          <select aria-label="Filter by source repo" value={repo} onChange={(e) => setRepo(e.target.value)} className={selectClass}>
-            <option value="">All source repos</option>
-            {repos.map((r) => (
-              <option key={r} value={r}>{r}</option>
-            ))}
-          </select>
-          <select aria-label="Filter by pack" value={pack} onChange={(e) => setPack(e.target.value)} className={selectClass}>
+          </FilterSelect>
+          <FilterSelect ariaLabel="Filter by pack" value={pack} onChange={setPack}>
             <option value="">All packs</option>
             {packs.map((p) => (
               <option key={p.slug} value={p.slug}>{p.title}</option>
             ))}
-          </select>
+          </FilterSelect>
+          <FilterSelect
+            ariaLabel="Filter by source repo"
+            value={repo}
+            onChange={setRepo}
+            wrapperClassName="col-span-2 sm:col-span-1"
+          >
+            <option value="">All source repos</option>
+            {repos.map((r) => (
+              <option key={r} value={r}>{r}</option>
+            ))}
+          </FilterSelect>
         </div>
 
-        <p className="micro-label">
-          {visible.length} {visible.length === 1 ? 'skill' : 'skills'}
-        </p>
+        <div className="flex items-center justify-between gap-3 sm:justify-end">
+          <p className="micro-label">
+            {visible.length} {visible.length === 1 ? 'skill' : 'skills'}
+          </p>
+          {(topic || repo || pack) && (
+            <button
+              type="button"
+              onClick={() => {
+                setTopic('');
+                setRepo('');
+                setPack('');
+              }}
+              className="text-[12px] text-secondary underline decoration-hairline underline-offset-4 transition-colors hover:text-ink"
+            >
+              Clear filters
+            </button>
+          )}
+        </div>
       </div>
 
       {visible.length === 0 ? (
@@ -128,7 +173,7 @@ export default function Catalog({ skills, topics = [], repos = [], packs = [] })
                     {skill.name}
                   </Link>
                   {skill.stars != null && (
-                    <span className="shrink-0 text-[10px] tracking-[0.5px] text-muted">
+                    <span className="shrink-0 text-[10px] tracking-[0.5px] text-amber-600">
                       ★ {skill.stars.toLocaleString()}
                     </span>
                   )}

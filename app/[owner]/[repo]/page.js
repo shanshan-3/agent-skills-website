@@ -29,7 +29,7 @@ export default async function RepoPage({ params }) {
     <>
       <h1 className="mb-2 font-mono text-2xl font-semibold tracking-tight">{group.repo}</h1>
       <p className="mb-5 font-mono text-[12px] text-zinc-500">
-        {group.stars != null && <>★ {group.stars.toLocaleString()} &nbsp;·&nbsp; </>}
+        {group.stars != null && <><span className="text-amber-600">★ {group.stars.toLocaleString()}</span> &nbsp;·&nbsp; </>}
         <a href={githubUrl} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-zinc-900 dark:hover:text-zinc-100">
           github.com/{group.repo}
         </a>

@@ -51,12 +51,46 @@ body {
   }
 }
 
+@keyframes drawer-slide-in {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes backdrop-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 .animate-enter {
   animation: enter-fade-up 200ms var(--ease-out) var(--enter-delay, 0ms) both;
 }
 
+.animate-drawer-in {
+  animation: drawer-slide-in 240ms var(--ease-out) both;
+}
+
+.animate-backdrop-in {
+  animation: backdrop-fade-in 200ms ease-out both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   @keyframes enter-fade-up {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes drawer-slide-in {
     from {
       opacity: 0;
     }

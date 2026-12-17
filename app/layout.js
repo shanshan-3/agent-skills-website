@@ -54,7 +54,7 @@ export default function RootLayout({ children }) {
       <body className="min-h-screen bg-canvas font-sans text-ink antialiased">
         <SmoothScroll />
         <SearchShortcut />
-        <div className="mx-auto flex min-h-screen max-w-[1440px] flex-col gap-5 p-4 sm:p-5 lg:flex-row">
+        <div className="mx-auto flex min-h-screen max-w-[1440px] flex-col gap-5 px-4 pb-4 pt-0 sm:px-5 sm:pb-5 lg:flex-row lg:p-5">
           <Sidebar counts={counts} />
           <div className="min-w-0 flex-1 px-1 pt-1 sm:px-3 lg:pt-3">
             <main className="pb-12">{children}</main>
